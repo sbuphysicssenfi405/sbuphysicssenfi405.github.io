@@ -1,0 +1,4062 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; img-src 'self' data: https:; object-src 'none'; base-uri 'self'; form-action 'self';" />
+  <title>شورای صنفی دانشکده فیزیک دانشگاه شهید بهشتی (SBU) — سامانه شفافیت و پیگیری مطالبات</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" referrerpolicy="no-referrer" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS — Editorial Scientific Palette (Warm Paper & Dark Slate)
+       ========================================================================== */
+    :root {
+      --bg-page: #F7F7F5;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F1F1EE;
+      --bg-hover: #F4F4F1;
+      --bg-header: rgba(247, 247, 245, 0.88);
+      --border-hairline: #E4E4DF;
+      --border-strong: #CECEC7;
+
+      --text-primary: #141518;
+      --text-secondary: #52555E;
+      --text-tertiary: #7C808B;
+
+      --accent-primary: #18365E;
+      --accent-primary-hover: #102644;
+      --accent-soft: #EDF2F8;
+      --accent-border: #C8D6E8;
+
+      --st-queued-dot: #6B7280;
+      --st-queued-bg: #F3F4F6;
+      --st-queued-text: #4B5563;
+
+      --st-progress-dot: #2563EB;
+      --st-progress-bg: #EFF6FF;
+      --st-progress-text: #1D4ED8;
+
+      --st-waiting-dot: #D97706;
+      --st-waiting-bg: #FFFBEB;
+      --st-waiting-text: #B45309;
+
+      --st-resolved-dot: #15803D;
+      --st-resolved-bg: #F0FDF4;
+      --st-resolved-text: #166534;
+
+      --st-paused-dot: #DC2626;
+      --st-paused-bg: #FEF2F2;
+      --st-paused-text: #B91C1C;
+
+      --shadow-sm: 0 1px 2px rgba(20, 21, 24, 0.04);
+      --shadow-md: 0 8px 24px rgba(20, 21, 24, 0.08);
+      --shadow-drawer: 0 20px 56px rgba(20, 21, 24, 0.18);
+      --overlay-bg: rgba(15, 18, 24, 0.45);
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-pill: 999px;
+
+      --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+      --font-sans: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --nav-height: 64px;
+      --mobile-bar-height: 64px;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0D0F13;
+      --bg-surface: #151820;
+      --bg-subtle: #1C202B;
+      --bg-hover: #212633;
+      --bg-header: rgba(13, 15, 19, 0.88);
+      --border-hairline: #252A36;
+      --border-strong: #373E50;
+
+      --text-primary: #F1F3F7;
+      --text-secondary: #9CA3B4;
+      --text-tertiary: #6F778A;
+
+      --accent-primary: #6FA0DC;
+      --accent-primary-hover: #89B4E8;
+      --accent-soft: #172336;
+      --accent-border: #283C5A;
+
+      --st-queued-dot: #9CA3AF;
+      --st-queued-bg: #1F232D;
+      --st-queued-text: #D1D5DB;
+
+      --st-progress-dot: #60A5FA;
+      --st-progress-bg: #16233A;
+      --st-progress-text: #93C5FD;
+
+      --st-waiting-dot: #F59E0B;
+      --st-waiting-bg: #2B2212;
+      --st-waiting-text: #FCD34D;
+
+      --st-resolved-dot: #34D399;
+      --st-resolved-bg: #122920;
+      --st-resolved-text: #6EE7B7;
+
+      --st-paused-dot: #F87171;
+      --st-paused-bg: #2D1618;
+      --st-paused-text: #FCA5A5;
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.4);
+      --shadow-drawer: 0 24px 64px rgba(0, 0, 0, 0.65);
+      --overlay-bg: rgba(0, 0, 0, 0.65);
+    }
+
+    /* ==========================================================================
+       2. RESET & FLUID MOBILE-FIRST FOUNDATION
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-family: var(--font-sans);
+      font-feature-settings: "ss01";
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      overflow-x: clip;
+      padding-bottom: calc(var(--mobile-bar-height) + env(safe-area-inset-bottom, 0px));
+      transition: background-color 180ms var(--ease), color 180ms var(--ease);
+    }
+
+    @media (min-width: 768px) {
+      body {
+        padding-bottom: 0;
+      }
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-feature-settings: "ss01";
+      color: inherit;
+    }
+
+    /* Prevent iOS Safari zoom-on-focus */
+    input, select, textarea {
+      font-size: 16px;
+    }
+
+    @media (min-width: 768px) {
+      input, select, textarea {
+        font-size: 0.875rem;
+      }
+    }
+
+    button {
+      cursor: pointer;
+      background: none;
+      border: none;
+      touch-action: manipulation;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-feature-settings: normal;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 0 24px;
+      }
+    }
+
+    /* ==========================================================================
+       3. BUTTONS & INTERACTIVE CONTROLS (44px Touch Ergonomics)
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      font-weight: 500;
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      transition: background-color 150ms var(--ease), border-color 150ms var(--ease), transform 120ms var(--ease);
+      white-space: nowrap;
+    }
+
+    @media (min-width: 768px) {
+      .btn {
+        min-height: 38px;
+        padding: 7px 13px;
+      }
+    }
+
+    .btn:hover {
+      background-color: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background-color: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-primary-hover);
+      border-color: var(--accent-primary-hover);
+      color: #FFFFFF;
+    }
+
+    [data-theme="dark"] .btn-primary {
+      color: #0D0F13;
+      font-weight: 600;
+    }
+
+    .btn-danger {
+      background-color: var(--st-paused-bg);
+      border-color: rgba(220, 38, 38, 0.3);
+      color: var(--st-paused-text);
+    }
+
+    .btn-icon {
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 768px) {
+      .btn-icon {
+        width: 38px;
+        height: 38px;
+      }
+    }
+
+    /* ==========================================================================
+       4. TOP NAVIGATION BAR (Compact Mobile -> Full Desktop)
+       ========================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--bg-header);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: var(--nav-height);
+      padding: 8px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-sm);
+      background-color: var(--accent-soft);
+      color: var(--accent-primary);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: clamp(0.86rem, 2.2vw, 0.98rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-subtitle {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .desktop-only {
+      display: none !important;
+    }
+
+    @media (min-width: 768px) {
+      .desktop-only {
+        display: inline-flex !important;
+      }
+      .mobile-only {
+        display: none !important;
+      }
+    }
+
+    /* ==========================================================================
+       5. PINNED ANNOUNCEMENT BANNER
+       ========================================================================== */
+    .announcement-bar {
+      background-color: var(--accent-soft);
+      border-bottom: 1px solid var(--accent-border);
+      padding: 10px 0;
+    }
+
+    .announcement-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.83rem;
+      color: var(--accent-primary);
+    }
+
+    .announcement-content {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      line-height: 1.55;
+    }
+
+    .announcement-badge {
+      background-color: var(--accent-primary);
+      color: #FFFFFF;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    [data-theme="dark"] .announcement-badge {
+      color: #0D0F13;
+    }
+
+    /* ==========================================================================
+       6. HERO WITH PHYSICS COORDINATE & FIELD LINES GRID
+       ========================================================================== */
+    .hero-section {
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-hairline);
+      background-color: var(--bg-surface);
+      padding: clamp(22px, 4vw, 38px) 0;
+    }
+
+    .hero-bg-grid {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.45;
+      background-image:
+        linear-gradient(to right, var(--border-hairline) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--border-hairline) 1px, transparent 1px);
+      background-size: 32px 32px;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0));
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0));
+    }
+
+    .hero-field-svg {
+      position: absolute;
+      left: -40px;
+      top: -20px;
+      width: 420px;
+      height: 240px;
+      pointer-events: none;
+      opacity: 0.14;
+      color: var(--accent-primary);
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    @media (min-width: 900px) {
+      .hero-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .hero-copy {
+      max-width: 680px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent-primary);
+      background-color: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-size: clamp(1.3rem, 3.4vw, 1.85rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+
+    .hero-desc {
+      font-size: clamp(0.86rem, 1.8vw, 0.95rem);
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    .channel-card {
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+    }
+
+    @media (min-width: 900px) {
+      .channel-card {
+        max-width: 340px;
+      }
+    }
+
+    .channel-card-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .channel-card-desc {
+      font-size: 0.77rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .telegram-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      background-color: var(--accent-primary);
+      color: #FFFFFF;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: background-color 150ms var(--ease);
+    }
+
+    .telegram-cta:hover {
+      background-color: var(--accent-primary-hover);
+    }
+
+    [data-theme="dark"] .telegram-cta {
+      color: #0D0F13;
+    }
+
+    /* ==========================================================================
+       7. BENTO ANALYTICS DASHBOARD
+       ========================================================================== */
+    .section-block {
+      padding: 22px 0 8px;
+    }
+
+    .bento-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 900px) {
+      .bento-kpi-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+      }
+    }
+
+    .kpi-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .kpi-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.77rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .kpi-val {
+      font-size: clamp(1.4rem, 3vw, 1.75rem);
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--text-primary);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 5px;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-subtle);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      transition: width 300ms var(--ease);
+    }
+
+    .bento-widgets-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 960px) {
+      .bento-widgets-grid {
+        grid-template-columns: 1.15fr 1fr 1.15fr;
+      }
+    }
+
+    .widget-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .widget-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .widget-sub {
+      font-size: 0.72rem;
+      font-weight: 400;
+      color: var(--text-tertiary);
+    }
+
+    /* Interactive Donut Chart */
+    .donut-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    @media (min-width: 480px) {
+      .donut-wrap {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    .donut-svg-box {
+      width: 136px;
+      height: 136px;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .donut-svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .donut-slice {
+      cursor: pointer;
+      transition: stroke-width 150ms var(--ease), opacity 150ms var(--ease);
+    }
+
+    .donut-slice:hover, .donut-slice.active {
+      stroke-width: 18;
+    }
+
+    .donut-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      text-align: center;
+    }
+
+    .donut-center-num {
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .donut-center-lbl {
+      font-size: 0.68rem;
+      color: var(--text-secondary);
+      max-width: 82px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .donut-legend {
+      flex: 1;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 32px;
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+      font-size: 0.77rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: background-color 140ms var(--ease);
+      width: 100%;
+      text-align: right;
+    }
+
+    .legend-item:hover, .legend-item.active {
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .legend-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .legend-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    /* Department Responsiveness Widget */
+    .dept-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .dept-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .dept-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+    }
+
+    .dept-name {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .dept-stat {
+      font-size: 0.73rem;
+      color: var(--text-secondary);
+    }
+
+    /* Recent 5 Activity Feed */
+    .activity-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .activity-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding-bottom: 9px;
+      border-bottom: 1px dashed var(--border-hairline);
+      cursor: pointer;
+    }
+
+    .activity-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .activity-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-top: 6px;
+      flex-shrink: 0;
+      background-color: var(--accent-primary);
+    }
+
+    .activity-body {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .activity-text {
+      font-size: 0.78rem;
+      color: var(--text-primary);
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .activity-meta {
+      font-size: 0.7rem;
+      color: var(--text-tertiary);
+      margin-top: 2px;
+    }
+
+    /* ==========================================================================
+       8. FILTER BAR, SCROLL-SNAP CHIPS & VIEW SWITCHER
+       ========================================================================== */
+    .controls-wrap {
+      padding: 18px 0 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (min-width: 860px) {
+      .controls-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      max-width: 100%;
+    }
+
+    @media (min-width: 860px) {
+      .search-box {
+        max-width: 400px;
+      }
+    }
+
+    .search-icon {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-tertiary);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 38px 8px 12px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      outline: none;
+      transition: border-color 150ms var(--ease);
+    }
+
+    @media (min-width: 768px) {
+      .search-input {
+        min-height: 38px;
+      }
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-primary);
+    }
+
+    .controls-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .select-ctrl {
+      min-height: 44px;
+      padding: 6px 10px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      outline: none;
+      flex: 1;
+      min-width: 130px;
+    }
+
+    @media (min-width: 768px) {
+      .select-ctrl {
+        min-height: 38px;
+        flex: initial;
+      }
+    }
+
+    .view-switcher {
+      display: inline-flex;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .view-tab {
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      border-left: 1px solid var(--border-hairline);
+    }
+
+    .view-tab:last-child {
+      border-left: none;
+    }
+
+    @media (min-width: 768px) {
+      .view-tab {
+        min-height: 38px;
+        min-width: 38px;
+      }
+    }
+
+    .view-tab.active {
+      background-color: var(--accent-soft);
+      color: var(--accent-primary);
+      font-weight: 700;
+    }
+
+    /* Horizontal Scroll-Snap Category Chips */
+    .chips-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--border-hairline);
+      padding-bottom: 12px;
+    }
+
+    .chips-scroll {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+      flex: 1;
+    }
+
+    .chips-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip-btn {
+      scroll-snap-align: start;
+      min-height: 40px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 150ms var(--ease);
+    }
+
+    .chip-btn.active {
+      background-color: var(--text-primary);
+      border-color: var(--text-primary);
+      color: var(--bg-surface);
+    }
+
+    /* ==========================================================================
+       9. STATUS BADGES, STEPPER & NO-SILENCE ALERT
+       ========================================================================== */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.74rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .st-queued { background: var(--st-queued-bg); color: var(--st-queued-text); }
+    .st-queued .status-dot { background: var(--st-queued-dot); }
+
+    .st-progress { background: var(--st-progress-bg); color: var(--st-progress-text); }
+    .st-progress .status-dot { background: var(--st-progress-dot); }
+
+    .st-waiting { background: var(--st-waiting-bg); color: var(--st-waiting-text); }
+    .st-waiting .status-dot { background: var(--st-waiting-dot); }
+
+    .st-resolved { background: var(--st-resolved-bg); color: var(--st-resolved-text); }
+    .st-resolved .status-dot { background: var(--st-resolved-dot); }
+
+    .st-paused { background: var(--st-paused-bg); color: var(--st-paused-text); }
+    .st-paused .status-dot { background: var(--st-paused-dot); }
+
+    .code-badge {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-secondary);
+    }
+
+    .silence-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      font-size: 0.71rem;
+      font-weight: 600;
+      background-color: var(--st-paused-bg);
+      color: var(--st-paused-text);
+      border: 1px solid rgba(220, 38, 38, 0.25);
+    }
+
+    /* 4-Step Progress Stepper */
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .step-bar {
+      height: 4px;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-subtle);
+    }
+
+    .step-bar.done {
+      background-color: var(--accent-primary);
+    }
+
+    .step-bar.resolved {
+      background-color: var(--st-resolved-dot);
+    }
+
+    .step-bar.paused {
+      background-color: var(--st-paused-dot);
+    }
+
+    /* ==========================================================================
+       10. THREE CASE VIEWS: CARDS, KANBAN (MOBILE SNAP), ANALYTICAL TABLE
+       ========================================================================== */
+    .cases-section {
+      flex: 1;
+      padding-bottom: 40px;
+    }
+
+    /* View 1: Cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 720px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1120px) {
+      .cards-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .case-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 150ms var(--ease), transform 150ms var(--ease);
+    }
+
+    .case-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .case-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .case-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--text-primary);
+    }
+
+    .case-excerpt {
+      font-size: 0.81rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .case-footer {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+    }
+
+    /* View 2: Kanban Board (84vw Scroll-Snap on Mobile) */
+    .kanban-jump-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-bottom: 10px;
+    }
+
+    .kanban-jump-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    @media (min-width: 1024px) {
+      .kanban-jump-bar {
+        display: none;
+      }
+    }
+
+    .kanban-board {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 10px;
+    }
+
+    .kanban-col {
+      scroll-snap-align: start;
+      flex: 0 0 84vw;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 280px;
+    }
+
+    @media (min-width: 640px) {
+      .kanban-col {
+        flex: 0 0 300px;
+      }
+    }
+
+    @media (min-width: 1180px) {
+      .kanban-col {
+        flex: 1;
+        min-width: 220px;
+      }
+    }
+
+    .kanban-col-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .kanban-item {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kanban-item:hover {
+      border-color: var(--border-strong);
+    }
+
+    /* View 3: Analytical Table (Stacked Key-Value Cards on <768px) */
+    .table-container {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+    }
+
+    .data-table th {
+      text-align: right;
+      padding: 12px 14px;
+      background-color: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-hairline);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .data-table td {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--border-hairline);
+      vertical-align: middle;
+    }
+
+    .data-table tbody tr {
+      cursor: pointer;
+      transition: background-color 140ms var(--ease);
+    }
+
+    .data-table tbody tr:hover {
+      background-color: var(--bg-hover);
+    }
+
+    @media (max-width: 767px) {
+      .table-container {
+        background: transparent;
+        border: none;
+      }
+      .data-table thead {
+        display: none;
+      }
+      .data-table, .data-table tbody, .data-table tr, .data-table td {
+        display: block;
+        width: 100%;
+      }
+      .data-table tr {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-md);
+        margin-bottom: 10px;
+        padding: 12px 14px;
+      }
+      .data-table td {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 7px 0;
+        border-bottom: 1px dashed var(--border-hairline);
+        text-align: left;
+      }
+      .data-table td:last-child {
+        border-bottom: none;
+      }
+      .data-table td::before {
+        content: attr(data-label);
+        font-size: 0.74rem;
+        font-weight: 600;
+        color: var(--text-tertiary);
+        text-align: right;
+        flex-shrink: 0;
+      }
+    }
+
+    /* ==========================================================================
+       11. CASE DETAIL DRAWER (Mobile Bottom-Sheet / Desktop RTL Left Drawer)
+       ========================================================================== */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background-color: var(--overlay-bg);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 200ms var(--ease);
+    }
+
+    .overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer {
+      position: fixed;
+      z-index: 80;
+      background-color: var(--bg-surface);
+      box-shadow: var(--shadow-drawer);
+      display: flex;
+      flex-direction: column;
+      transition: transform 240ms var(--ease);
+      /* Mobile Bottom Sheet */
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 90vh;
+      max-height: 90dvh;
+      border-radius: 20px 20px 0 0;
+      border-top: 1px solid var(--border-hairline);
+      transform: translateY(100%);
+    }
+
+    .drawer.open {
+      transform: translateY(0);
+    }
+
+    @media (min-width: 768px) {
+      .drawer {
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: auto;
+        height: 100vh;
+        max-height: 100vh;
+        width: 100%;
+        max-width: 620px;
+        border-radius: 0;
+        border-top: none;
+        border-right: 1px solid var(--border-hairline);
+        transform: translateX(-100%);
+      }
+      .drawer.open {
+        transform: translateX(0);
+      }
+    }
+
+    .sheet-handle {
+      width: 44px;
+      height: 5px;
+      border-radius: var(--radius-pill);
+      background-color: var(--border-strong);
+      margin: 10px auto 4px;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 768px) {
+      .sheet-handle {
+        display: none;
+      }
+    }
+
+    .drawer-header {
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .drawer-footer {
+      padding: 12px 18px calc(12px + env(safe-area-inset-bottom, 0px));
+      border-top: 1px solid var(--border-hairline);
+      background-color: var(--bg-surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      padding-right: 22px;
+      margin-top: 14px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      right: 5px;
+      top: 6px;
+      bottom: 6px;
+      width: 2px;
+      background-color: var(--border-hairline);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-bottom: 18px;
+    }
+
+    .timeline-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      right: -21px;
+      top: 5px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: var(--bg-surface);
+      border: 2px solid var(--accent-primary);
+    }
+
+    .timeline-item:first-child .timeline-dot {
+      background-color: var(--accent-primary);
+    }
+
+    /* ==========================================================================
+       12. MODALS & ADMIN DASHBOARD
+       ========================================================================== */
+    .modal-wrap {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background-color: var(--overlay-bg);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms var(--ease);
+    }
+
+    @media (min-width: 768px) {
+      .modal-wrap {
+        align-items: center;
+        padding: 20px;
+      }
+    }
+
+    .modal-wrap.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 540px;
+      max-height: 92dvh;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 20px 20px 0 0;
+      box-shadow: var(--shadow-drawer);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    @media (min-width: 768px) {
+      .modal-card {
+        border-radius: var(--radius-lg);
+      }
+      .modal-card.wide {
+        max-width: 1040px;
+      }
+    }
+
+    .modal-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-body {
+      padding: 18px;
+      overflow-y: auto;
+      flex: 1;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .admin-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 0 18px;
+      background-color: var(--bg-subtle);
+      flex-shrink: 0;
+    }
+
+    .admin-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .admin-tab-btn {
+      min-height: 44px;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .admin-tab-btn.active {
+      color: var(--accent-primary);
+      border-bottom-color: var(--accent-primary);
+    }
+
+    /* Forms */
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 9px 12px;
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      outline: none;
+    }
+
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--accent-primary);
+    }
+
+    .form-textarea {
+      min-height: 84px;
+      resize: vertical;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 600px) {
+      .grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .alert-box {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      line-height: 1.6;
+      margin-bottom: 14px;
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-subtle);
+    }
+
+    .alert-warn {
+      background-color: var(--st-waiting-bg);
+      border-color: rgba(217, 119, 6, 0.35);
+      color: var(--st-waiting-text);
+    }
+
+    .alert-danger {
+      background-color: var(--st-paused-bg);
+      border-color: rgba(220, 38, 38, 0.35);
+      color: var(--st-paused-text);
+    }
+
+    .alert-ok {
+      background-color: var(--st-resolved-bg);
+      border-color: rgba(21, 128, 61, 0.35);
+      color: var(--st-resolved-text);
+    }
+
+    .code-pre {
+      background-color: #0F131A;
+      color: #DCE6F5;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      direction: ltr;
+      text-align: left;
+      overflow-x: auto;
+      line-height: 1.55;
+      max-height: 280px;
+    }
+
+    /* ==========================================================================
+       13. STICKY MOBILE BOTTOM NAVIGATION BAR (<768px)
+       ========================================================================== */
+    .mobile-bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background-color: var(--bg-surface);
+      border-top: 1px solid var(--border-hairline);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      height: calc(var(--mobile-bar-height) + env(safe-area-inset-bottom, 0px));
+    }
+
+    @media (min-width: 768px) {
+      .mobile-bottom-nav {
+        display: none;
+      }
+    }
+
+    .mnav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      min-height: 48px;
+    }
+
+    .mnav-btn.active {
+      color: var(--accent-primary);
+    }
+
+    /* ==========================================================================
+       14. FOOTER & TOAST
+       ========================================================================== */
+    .site-footer {
+      border-top: 1px solid var(--border-hairline);
+      background-color: var(--bg-surface);
+      padding: 20px 0;
+      margin-top: auto;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (min-width: 768px) {
+      .footer-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .toast {
+      position: fixed;
+      bottom: calc(var(--mobile-bar-height) + 14px + env(safe-area-inset-bottom, 0px));
+      right: 16px;
+      left: 16px;
+      z-index: 120;
+      background-color: var(--text-primary);
+      color: var(--bg-surface);
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 500;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 180ms var(--ease), transform 180ms var(--ease);
+    }
+
+    @media (min-width: 768px) {
+      .toast {
+        bottom: 24px;
+        left: auto;
+        right: 24px;
+        max-width: 420px;
+        text-align: right;
+      }
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="2.2"></circle>
+            <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(30 12 12)"></ellipse>
+            <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(-30 12 12)"></ellipse>
+            <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(90 12 12)"></ellipse>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">شورای صنفی دانشکده فیزیک بهشتی</span>
+          <span class="brand-subtitle">سامانه شفافیت و پیگیری مطالبات (SBU)</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <a href="https://t.me/SBU_Senfi_Physics" target="_blank" rel="noopener noreferrer" class="btn btn-icon mobile-only" aria-label="کانال تلگرام شورا" title="کانال تلگرام @SBU_Senfi_Physics">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </a>
+
+        <button type="button" class="btn desktop-only" id="openAdminBtnDesktop">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span id="adminBtnLabelDesktop">پنل اعضای شورا</span>
+        </button>
+
+        <button type="button" class="btn btn-icon" id="themeToggleBtn" aria-label="تغییر تم روشن و تاریک">
+          <svg id="iconSun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="display:none;">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="iconMoon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- PINNED ANNOUNCEMENT -->
+  <div class="announcement-bar" id="announcementBar" style="display:none;">
+    <div class="container announcement-inner">
+      <div class="announcement-content">
+        <span class="announcement-badge">اطلاعیه سنجاق‌شده</span>
+        <span id="announcementText"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO SECTION -->
+  <section class="hero-section" id="dashboardAnchor">
+    <div class="hero-bg-grid" aria-hidden="true"></div>
+    <svg class="hero-field-svg" viewBox="0 0 400 240" fill="none" aria-hidden="true">
+      <path d="M20 200 C120 40, 280 40, 380 200" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 4"/>
+      <path d="M20 160 C120 20, 280 20, 380 160" stroke="currentColor" stroke-width="1.2"/>
+      <path d="M20 120 C120 0, 280 0, 380 120" stroke="currentColor" stroke-width="1" stroke-dasharray="2 6"/>
+      <circle cx="200" cy="110" r="55" stroke="currentColor" stroke-width="1" stroke-dasharray="3 5"/>
+    </svg>
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <span class="hero-eyebrow">دانشگاه شهید بهشتی · دانشکده فیزیک</span>
+        <h1 class="hero-title">گزارش لحظه‌ای و شفاف پیگیری مطالبات صنفی</h1>
+        <p class="hero-desc">وضعیت مستند، تایم‌لاین مکاتبات با واحدهای دانشگاهی و پایش «قانون عدم سکوت» برای کلیه پرونده‌های صنفی، آموزشی و آزمایشگاهی دانشکده فیزیک.</p>
+      </div>
+      <aside class="channel-card">
+        <div class="channel-card-title">کانال رسمی اطلاع‌رسانی و ارتباط</div>
+        <p class="channel-card-desc">این سامانه صرفاً برای گزارش‌دهی شفاف است. تمامی اطلاعیه‌ها و پیگیری‌های جدید از طریق کانال رسمی شورا اعلام می‌شود.</p>
+        <a href="https://t.me/SBU_Senfi_Physics" target="_blank" rel="noopener noreferrer" class="telegram-cta">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+          <span class="mono">@SBU_Senfi_Physics</span>
+        </a>
+      </aside>
+    </div>
+  </section>
+
+  <!-- BENTO ANALYTICS DASHBOARD -->
+  <section class="section-block">
+    <div class="container">
+      <div class="bento-kpi-grid" id="kpiGrid"></div>
+      <div class="bento-widgets-grid">
+        <div class="widget-card">
+          <div class="widget-title">
+            <span>توزیع پرونده‌ها بر اساس حوزه</span>
+            <span class="widget-sub">لمس برای فیلتر</span>
+          </div>
+          <div class="donut-wrap" id="donutWidget"></div>
+        </div>
+        <div class="widget-card">
+          <div class="widget-title">
+            <span>شاخص پاسخ‌گویی واحدها</span>
+            <span class="widget-sub">درصد پیشروی</span>
+          </div>
+          <div class="dept-list" id="deptWidget"></div>
+        </div>
+        <div class="widget-card">
+          <div class="widget-title">
+            <span>۵ تحرک اخیر شورا</span>
+            <span class="widget-sub">تایم‌لاین زنده</span>
+          </div>
+          <div class="activity-list" id="activityWidget"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILTER, SEARCH & VIEW CONTROLS -->
+  <section class="container controls-wrap" id="casesAnchor">
+    <div class="controls-row">
+      <div class="search-box">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="search" id="searchInput" class="search-input" maxlength="80" placeholder="جستجو بر اساس کد (PHY-101)، عنوان یا واحد..." aria-label="جستجوی پرونده‌ها" />
+      </div>
+
+      <div class="controls-actions">
+        <select id="statusFilter" class="select-ctrl" aria-label="فیلتر وضعیت">
+          <option value="all">همه وضعیت‌ها</option>
+          <option value="در صف بررسی">در صف بررسی</option>
+          <option value="در حال پیگیری">در حال پیگیری</option>
+          <option value="منتظر پاسخ مسئول">منتظر پاسخ مسئول</option>
+          <option value="حل‌شده">حل‌شده</option>
+          <option value="معلق">معلق</option>
+        </select>
+
+        <select id="sortSelect" class="select-ctrl" aria-label="مرتب‌سازی">
+          <option value="updated">جدیدترین به‌روزرسانی</option>
+          <option value="priority">اولویت بالا</option>
+          <option value="oldest">قدیمی‌ترین</option>
+        </select>
+
+        <div class="view-switcher" role="group" aria-label="تغییر نمای نمایش">
+          <button type="button" class="view-tab active" data-view="cards" title="نمای کارتی">کارتی</button>
+          <button type="button" class="view-tab" data-view="kanban" title="نمای کانبان">کانبان</button>
+          <button type="button" class="view-tab" data-view="table" title="نمای جدولی">جدول</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="chips-bar">
+      <div class="chips-scroll" id="categoryChips" role="tablist"></div>
+      <span id="resultsCount" class="tabular" style="font-size:0.78rem; color:var(--text-secondary); white-space:nowrap;"></span>
+    </div>
+  </section>
+
+  <!-- MAIN CASES CONTAINER -->
+  <main class="container cases-section" id="casesContainer"></main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color:var(--text-primary);">شورای صنفی دانشکده فیزیک دانشگاه شهید بهشتی (SBU)</strong>
+        <span style="margin:0 6px;">·</span>
+        <span>پایش شفاف و ایمن‌سازی‌شده با ۳۵ کنترل امنیتی فعال</span>
+      </div>
+      <div>
+        <a href="https://t.me/SBU_Senfi_Physics" target="_blank" rel="noopener noreferrer" class="mono" style="color:var(--accent-primary); font-weight:600;">@SBU_Senfi_Physics</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- STICKY MOBILE BOTTOM NAV -->
+  <nav class="mobile-bottom-nav" aria-label="ناوبری موبایل">
+    <button type="button" class="mnav-btn active" data-mnav="dashboard">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+      <span>داشبورد</span>
+    </button>
+    <button type="button" class="mnav-btn" data-mnav="cases">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      <span>پرونده‌ها</span>
+    </button>
+    <button type="button" class="mnav-btn" data-mnav="search">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span>جستجو</span>
+    </button>
+    <button type="button" class="mnav-btn" data-mnav="admin">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      <span id="mnavAdminLabel">پنل شورا</span>
+    </button>
+  </nav>
+
+  <!-- CASE DETAIL DRAWER (Mobile Bottom-Sheet / Desktop RTL Left Drawer) -->
+  <div class="overlay" id="drawerOverlay" aria-hidden="true"></div>
+  <aside class="drawer" id="detailDrawer" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="drawer-header">
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <span id="drawerCode" class="code-badge mono"></span>
+        <span id="drawerStatus"></span>
+      </div>
+      <button type="button" class="btn btn-icon" id="closeDrawerBtn" aria-label="بستن جزئیات">✕</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+    <div class="drawer-footer" id="drawerFooter"></div>
+  </aside>
+
+  <!-- ADMIN LOGIN & ONE-TIME SETUP MODAL -->
+  <div class="modal-wrap" id="loginModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-card">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="modal-head">
+        <h2 id="authModalTitle" style="font-size:0.98rem; font-weight:700;">ورود اختصاصی اعضای شورای صنفی</h2>
+        <button type="button" class="btn btn-icon" data-close-modal="loginModal" aria-label="بستن">✕</button>
+      </div>
+      <div class="modal-body">
+        <!-- One-time Initial Setup View (only shown when 0 council accounts exist) -->
+        <div id="setupView" style="display:none;">
+          <div class="alert-box">
+            <strong>راه‌اندازی اولیه حساب‌های شورا (یک‌بارمصرف)</strong><br />
+            هنوز هیچ حسابی برای اعضای شورا تعریف نشده است. نام کاربری و رمز عبور قوی عضو اول را تعیین کنید. پس از ثبت، این صفحه برای همیشه بسته می‌شود و اعضای دوم و سوم را می‌توانید از داخل پنل اضافه کنید.
+          </div>
+          <div id="setupErrorBox" class="alert-box alert-danger" style="display:none;"></div>
+          <form id="setupForm" autocomplete="off">
+            <div class="form-group">
+              <label class="form-label" for="setupUser">نام کاربری عضو اول (انگلیسی، ۳ تا ۳۲ کاراکتر)</label>
+              <input type="text" id="setupUser" class="form-input mono" autocomplete="off" maxlength="32" required placeholder="مثلاً: council_head" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="setupDisplayName">نام و سمت نمایشی</label>
+              <input type="text" id="setupDisplayName" class="form-input" autocomplete="off" maxlength="60" required placeholder="مثلاً: دبیر شورای صنفی" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="setupPass">رمز عبور قوی (حداقل ۱۲ کاراکتر شامل حروف بزرگ، کوچک، عدد و نماد)</label>
+              <input type="password" id="setupPass" class="form-input" autocomplete="new-password" maxlength="64" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="setupPassConfirm">تکرار رمز عبور</label>
+              <input type="password" id="setupPassConfirm" class="form-input" autocomplete="new-password" maxlength="64" required />
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">ثبت نهایی و قفل کردن راه‌اندازی اولیه</button>
+          </form>
+        </div>
+
+        <!-- Clean Login View (shown permanently after initial setup) -->
+        <div id="loginView" style="display:none;">
+          <div id="loginErrorBox" class="alert-box alert-danger" style="display:none;"></div>
+          <form id="loginForm" autocomplete="off">
+            <div class="form-group">
+              <label class="form-label" for="loginUser">نام کاربری</label>
+              <input type="text" id="loginUser" class="form-input mono" autocomplete="off" maxlength="32" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="loginPass">رمز عبور</label>
+              <input type="password" id="loginPass" class="form-input" autocomplete="new-password" maxlength="64" required />
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">ورود به پنل شورا</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN DASHBOARD MODAL -->
+  <div class="modal-wrap" id="adminModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-card wide">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="modal-head">
+        <div>
+          <h2 style="font-size:0.98rem; font-weight:700;">داشبورد مدیریت شورای صنفی فیزیک</h2>
+          <div id="adminSessionMeta" style="font-size:0.74rem; color:var(--text-secondary);"></div>
+        </div>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <button type="button" class="btn btn-danger" id="lockNowBtn">قفل فوری نشست</button>
+          <button type="button" class="btn btn-icon" data-close-modal="adminModal" aria-label="بستن">✕</button>
+        </div>
+      </div>
+
+      <div class="admin-tabs" id="adminTabs">
+        <button type="button" class="admin-tab-btn active" data-atab="alerts">هشدارهای عدم سکوت</button>
+        <button type="button" class="admin-tab-btn" data-atab="cases">مدیریت پرونده‌ها</button>
+        <button type="button" class="admin-tab-btn" data-atab="announcement">اطلاعیه سنجاق‌شده</button>
+        <button type="button" class="admin-tab-btn" data-atab="members">مدیریت ۳ عضو شورا</button>
+        <button type="button" class="admin-tab-btn" data-atab="audit">گزارش ممیزی (SHA-256)</button>
+        <button type="button" class="admin-tab-btn" data-atab="security">مرکز امنیت (۳۵ کنترل)</button>
+      </div>
+
+      <div class="modal-body" id="adminTabContent"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyDsexi0EROLd0U6fN6MgB1OoEOHUFFVTnQ",
+    authDomain: "sbu-physics-senfi.firebaseapp.com",
+    projectId: "sbu-physics-senfi",
+    storageBucket: "sbu-physics-senfi.firebasestorage.app",
+    messagingSenderId: "346476145572",
+    appId: "1:346476145572:web:52fc82856ff0b06128af31",
+    measurementId: "G-DCR68VVX4Z"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+</script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    /* ==========================================================================
+       SECURITY-HARDENED MODULE CLOSURE (Rule #25: Zero Global Secret Leakage)
+       ========================================================================== */
+    (async function initApp() {
+      'use strict';
+
+      /* --- 1. IMMUTABLE ALLOWLISTS (Rule #21) --- */
+      const CATEGORIES = Object.freeze([
+        'آموزش و برنامه‌ریزی',
+        'آزمایشگاه و تجهیزات',
+        'رفاهی و سلف',
+        'زیرساخت و IT',
+        'اساتید و مقررات'
+      ]);
+
+      const CATEGORY_COLORS = Object.freeze({
+        'آموزش و برنامه‌ریزی': '#18365E',
+        'آزمایشگاه و تجهیزات': '#2563EB',
+        'رفاهی و سلف': '#D97706',
+        'زیرساخت و IT': '#15803D',
+        'اساتید و مقررات': '#7C3AED'
+      });
+
+      const STATUSES = Object.freeze([
+        'در صف بررسی',
+        'در حال پیگیری',
+        'منتظر پاسخ مسئول',
+        'حل‌شده',
+        'معلق'
+      ]);
+
+      const PRIORITIES = Object.freeze(['فوریت بالا', 'عادی', 'بلندمدت']);
+      const MAX_MEMBERS = 3;
+      const USERNAME_REGEX = /^[a-zA-Z0-9._-]{3,32}$/;
+
+      const STATUS_CLASS = Object.freeze({
+        'در صف بررسی': 'st-queued',
+        'در حال پیگیری': 'st-progress',
+        'منتظر پاسخ مسئول': 'st-waiting',
+        'حل‌شده': 'st-resolved',
+        'معلق': 'st-paused'
+      });
+
+      const STATUS_STEP = Object.freeze({
+        'در صف بررسی': 1,
+        'در حال پیگیری': 2,
+        'منتظر پاسخ مسئول': 3,
+        'حل‌شده': 4,
+        'معلق': 2
+      });
+
+      const PRIORITY_WEIGHT = Object.freeze({
+        'فوریت بالا': 3,
+        'عادی': 2,
+        'بلندمدت': 1
+      });
+
+      const LIMITS = Object.freeze({
+        IDLE_TIMEOUT_MS: 15 * 60 * 1000,       // 15 min idle session timeout
+        ABS_TIMEOUT_MS: 2 * 60 * 60 * 1000,    // 2 hr absolute session timeout
+        LOCKOUT_ATTEMPTS: 5,                   // 5 failed login attempts
+        LOCKOUT_MS: 5 * 60 * 1000,             // 5 min lockout
+        SILENCE_DAYS: 7,                       // No-Silence rule threshold
+        MAX_CASES: 200,
+        MAX_AUDIT: 150,
+        RATE_WINDOW_MS: 60 * 1000,
+        RATE_MAX_OPS: 25
+      });
+
+      const SECURITY_CONTROLS = Object.freeze([
+        '۱. حذف کامل رمزهای متن‌باز و عدم نگهداری هرگونه رمز پیش‌فرض در کد',
+        '۲. مشتق‌سازی رمز عبور با PBKDF2-SHA256 و ۱۰۰٬۰۰۰ تکرار',
+        '۳. نمک (Salt) تصادفی ۱۶ بایتی منحصربه‌فرد برای هر عضو شورا',
+        '۴. مقایسه زمان‌ثابت (Timing-Safe Equal) برای مقابله با حمله زمان‌بندی',
+        '۵. قفل ۵ دقیقه‌ای حساب پس از ۵ تلاش ناموفق ورود',
+        '۶. سیاست رمز عبور قوی حداقل ۱۲ کاراکتر (بزرگ، کوچک، عدد، نماد)',
+        '۷. تایم‌اوت ۱۵ دقیقه‌ای بیکاری نشست مدیر',
+        '۸. تایم‌اوت مطلق ۲ ساعته نشست و نیاز به ورود مجدد',
+        '۹. عدم ذخیره توکن یا نشست در localStorage / sessionStorage',
+        '۱۰. حذف کامل innerHTML برای داده‌های کاربر و دیتابیس (ضد XSS)',
+        '۱۱. ساخت امن تمامی گره‌های DOM با textContent',
+        '۱۲. حذف کامل رویدادهای درون‌خطی (inline onclick/onerror)',
+        '۱۳. اعمال Content-Security-Policy سخت‌گیرانه',
+        '۱۴. تنظیم Referrer-Policy با سیاست strict-origin-when-cross-origin',
+        '۱۵. لیست سفید پروتکل https:// برای پیوندهای خارجی',
+        '۱۶. تنظیم rel="noopener noreferrer" در تمامی لینک‌های خروجی',
+        '۱۷. پاکسازی اشیای ورودی و حذف کلیدهای __proto__ / constructor / prototype',
+        '۱۸. اعتبارسنجی دقیق اسکیمای پرونده‌ها پیش از رندر و ذخیره',
+        '۱۹. محدودسازی طول رشته‌های ورودی (Input Length Caps)',
+        '۲۰. پاکسازی کاراکترهای مخفی جهت‌دهی (BiDi Controls) در خروجی تلگرام',
+        '۲۱. قفل کردن لیست‌های مجاز دسته‌بندی، وضعیت و اولویت با Object.freeze',
+        '۲۲. کنترل همزمانی خوش‌بینانه با فیلد version برای جلوگیری از رونویسی',
+        '۲۳. گارد خودکار مسدودسازی اطلاعات شخصی (شماره موبایل، کدملی، ایمیل)',
+        '۲۴. محدودیت نرخ عملیات نوشتن (Client-Side Rate Limiting)',
+        '۲۵. ایزوله‌سازی کامل وضعیت و توابع درون Closure بدون نشت به window',
+        '۲۶. زنجیره هش SHA-256 ضد دستکاری برای گزارش ممیزی (Audit Log)',
+        '۲۷. ابزار تأیید یکپارچگی زنجیره هش برای کشف هرگونه دستکاری لاگ',
+        '۲۸. محدودسازی سخت ظرفیت اعضای شورا به حداکثر ۳ جایگاه ثابت',
+        '۲۹. پیام خطای یکسان در ورود برای جلوگیری از کشف نام کاربری (Anti-Enumeration)',
+        '۳۰. اعتبارسنجی نام کاربری با عبارت منظم ایمن و بدون کاراکترهای تزریقی',
+        '۳۱. راه‌اندازی اولیه یک‌بارمصرف و قفل خودکار پس از ثبت عضو نخست',
+        '۳۲. الزام به احراز هویت مجدد (Re-Authentication) پیش از تغییر رمز یا افزودن عضو',
+        '۳۳. پاکسازی فوری فیلدهای رمز عبور از حافظه فرم بلافاصله پس از ارسال',
+        '۳۴. ارائه قوانین امنیتی آماده استقرار Firestore Security Rules',
+        '۳۵. حذف کامل alert() و confirm() بومی و استفاده از تعامل امن درون‌صفحه‌ای'
+      ]);
+
+      const FIRESTORE_RULES_SNIPPET = `rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() { return request.auth != null; }
+    function isCouncilAdmin() {
+      return isSignedIn() && request.auth.token.councilAdmin == true;
+    }
+
+    match /artifacts/{appId}/public/data/cases/{caseId} {
+      allow read: if true;
+      allow create, update, delete: if isCouncilAdmin()
+        && request.resource.data.keys().hasAll(['code','title','category','status','version']);
+    }
+
+    match /artifacts/{appId}/public/data/settings/{docId} {
+      allow read: if true;
+      allow write: if isCouncilAdmin();
+    }
+
+    match /artifacts/{appId}/public/data/council_members/{uid} {
+      allow read, write: if isCouncilAdmin();
+    }
+
+    match /artifacts/{appId}/public/data/audit_logs/{logId} {
+      allow read: if isCouncilAdmin();
+      allow create: if isCouncilAdmin();
+      allow update, delete: if false; // Immutable audit chain
+    }
+  }
+}`;
+
+      /* --- 2. SEED DATA (Realistic SBU Physics Council Cases, PII-Free) --- */
+      const nowMs = Date.now();
+      const dayMs = 24 * 60 * 60 * 1000;
+
+      const SEED_CASES = [
+        {
+          id: 'case-phy-101',
+          code: 'PHY-101',
+          title: 'کمبود دستگاه اسیلوسکوپ دیجیتال در آزمایشگاه الکترونیک ۱',
+          category: 'آزمایشگاه و تجهیزات',
+          status: 'در حال پیگیری',
+          priority: 'فوریت بالا',
+          department: 'معاونت پژوهشی و آزمایشگاه‌ها',
+          affectedGroup: 'دانشجویان کارشناسی ورودی ۱۴۰۲ و ۱۴۰۳',
+          summary: 'خرابی ۴ دستگاه اسیلوسکوپ باعث تشکیل گروه‌های ۶ نفره در آزمایشگاه الکترونیک شده و عملاً امکان اجرای مستقل آزمایش را از دانشجویان گرفته است.',
+          docRef: 'نامه شماره ۴۰۴/ص/۱۲ — ارسالی به ریاست دانشکده',
+          createdAt: nowMs - 14 * dayMs,
+          updatedAt: nowMs - 2 * dayMs,
+          version: 3,
+          timeline: [
+            { ts: nowMs - 2 * dayMs, status: 'در حال پیگیری', note: 'صورت‌جلسه برآورد هزینه تعمیر و کالیبراسیون ۳ دستگاه توسط کارشناس آزمایشگاه تکمیل و به امور مالی ارجاع شد.', ref: 'پیوست فنی ۴۰۴/ت/۸' },
+            { ts: nowMs - 8 * dayMs, status: 'منتظر پاسخ مسئول', note: 'مکاتبه رسمی شورا با معاونت پژوهشی دانشکده برای تخصیص بودجه اضطراری.', ref: 'نامه ۴۰۴/ص/۱۲' },
+            { ts: nowMs - 14 * dayMs, status: 'در صف بررسی', note: 'ثبت گزارش میدانی از وضعیت میزهای آزمایشگاه الکترونیک در هفته دوم ترم.', ref: '' }
+          ]
+        },
+        {
+          id: 'case-phy-102',
+          code: 'PHY-102',
+          title: 'تداخل زمانی کلاس‌های مکانیک کوانتومی ۱ و الکترومغناطیس ۲',
+          category: 'آموزش و برنامه‌ریزی',
+          status: 'حل‌شده',
+          priority: 'فوریت بالا',
+          department: 'آموزش دانشکده فیزیک',
+          affectedGroup: 'دانشجویان کارشناسی ترم ۵ و ۶',
+          summary: 'بر اساس برنامه اولیه ترم، دو درس اصلی ترم ۵ در یک بازه زمانی قرار گرفته بودند که انتخاب واحد بیش از ۴۵ دانشجو را مختل می‌کرد.',
+          docRef: 'مصوبه شورای آموزشی — بازنگری برنامه ترم',
+          createdAt: nowMs - 18 * dayMs,
+          updatedAt: nowMs - 3 * dayMs,
+          version: 4,
+          timeline: [
+            { ts: nowMs - 3 * dayMs, status: 'حل‌شده', note: 'بازه کلاس الکترومغناطیس ۲ به سه‌شنبه‌ها ساعت ۱۴ تا ۱۶ منتقل شد و تغییر در سامانه گلستان اعمال گردید.', ref: 'اصلاحیه آموزشی ۱۰۴' },
+            { ts: nowMs - 10 * dayMs, status: 'در حال پیگیری', note: 'جلسه مشترک با مدیر گروه و کارشناس آموزش؛ ارائه ۳ پیشنهاد جایگزین بدون تداخل.', ref: '' },
+            { ts: nowMs - 18 * dayMs, status: 'در صف بررسی', note: 'دریافت گزارش‌های متعدد دانشجویان و تطبیق چارت درسی ورودی‌ها.', ref: '' }
+          ]
+        },
+        {
+          id: 'case-phy-103',
+          code: 'PHY-103',
+          title: 'اختلال سیستم تهویه و گرمایش سالن مطالعه طبقه دوم',
+          category: 'رفاهی و سلف',
+          status: 'منتظر پاسخ مسئول',
+          priority: 'عادی',
+          department: 'مدیریت تأسیسات و عمرانی',
+          affectedGroup: 'کلیه مراجعین کتابخانه و سالن مطالعه فیزیک',
+          summary: 'از ابتدای ماه جاری فن‌کوئل‌های ضلع شرقی سالن مطالعه با صدای زیاد و راندمان پایین کار می‌کنند و دمای محیط در ساعات عصر نامناسب است.',
+          docRef: 'درخواست تعمیرات شماره ۸۸۴۱۲',
+          createdAt: nowMs - 15 * dayMs,
+          updatedAt: nowMs - 9 * dayMs,
+          version: 2,
+          timeline: [
+            { ts: nowMs - 9 * dayMs, status: 'منتظر پاسخ مسئول', note: 'بازدید اولیه تکنسین تأسیسات انجام شد؛ اعلام شد قطعه موتور فن نیازمند تأمین از انبار مرکزی است.', ref: 'تیکت ۸۸۴۱۲' },
+            { ts: nowMs - 15 * dayMs, status: 'در صف بررسی', note: 'ثبت گزارش میدانی و ارسال درخواست رسمی به واحد تأسیسات پردیس.', ref: '' }
+          ]
+        },
+        {
+          id: 'case-phy-104',
+          code: 'PHY-104',
+          title: 'پایداری پایین شبکه Wi-Fi دانشکده در کلاس‌های طبقه سوم و سایت محاسباتی',
+          category: 'زیرساخت و IT',
+          status: 'در حال پیگیری',
+          priority: 'عادی',
+          department: 'مرکز فناوری اطلاعات دانشگاه',
+          affectedGroup: 'دانشجویان تحصیلات تکمیلی و کارشناسی',
+          summary: 'قطعی مکرر اکسس‌پوینت‌های راهروی طبقه سوم دسترسی به سامانه‌های آموزشی و منابع علمی را با مشکل روبه‌رو کرده است.',
+          docRef: 'نامه ارجاعی ۴۰۴/ف/۲۱',
+          createdAt: nowMs - 11 * dayMs,
+          updatedAt: nowMs - 1 * dayMs,
+          version: 2,
+          timeline: [
+            { ts: nowMs - 1 * dayMs, status: 'در حال پیگیری', note: 'تست پوشش سیگنال توسط کارشناس شبکه انجام شد و جابه‌جایی دو اکسس‌پوینت برای هفته آینده زمان‌بندی گردید.', ref: 'گزارش فنی IT-29' },
+            { ts: nowMs - 11 * dayMs, status: 'در صف بررسی', note: 'جمع‌آوری نقاط کور شبکه در طبقات مختلف ساختمان دانشکده فیزیک.', ref: '' }
+          ]
+        },
+        {
+          id: 'case-phy-105',
+          code: 'PHY-105',
+          title: 'شفاف‌سازی شیوه‌نامه تمدید سنوات و زمان‌بندی دفاع ارشد',
+          category: 'اساتید و مقررات',
+          status: 'در صف بررسی',
+          priority: 'بلندمدت',
+          department: 'معاونت تحصیلات تکمیلی',
+          affectedGroup: 'دانشجویان کارشناسی ارشد ترم ۴ و ۵',
+          summary: 'عدم یکپارچگی اطلاع‌رسانی درباره مهلت‌های ثبت فرم‌های پیش‌دفاع باعث سردرگمی دانشجویان در پایان هر نیمسال شده است.',
+          docRef: 'پیش‌نویس پیشنهاد شورا',
+          createdAt: nowMs - 5 * dayMs,
+          updatedAt: nowMs - 5 * dayMs,
+          version: 1,
+          timeline: [
+            { ts: nowMs - 5 * dayMs, status: 'در صف بررسی', note: 'تدوین چک‌لیست پیشنهادی زمان‌بندی دفاع جهت طرح در جلسه آینده با معاونت تحصیلات تکمیلی.', ref: '' }
+          ]
+        }
+      ];
+
+      /* --- 3. APPLICATION STATE (Strictly In-Memory; Zero Secret Storage) --- */
+      const state = {
+        fbReady: false,
+        db: null,
+        fbUser: null,
+        appId: 'sbu-physics-senfi',
+        cases: [],
+        members: [],
+        auditLogs: [],
+        announcement: {
+          active: true,
+          text: 'گزارش‌های این سامانه به‌صورت مستمر توسط اعضای شورای صنفی دانشکده فیزیک بهشتی به‌روزرسانی می‌شود. برای اطلاع از اخبار فوری، کانال رسمی @SBU_Senfi_Physics را دنبال کنید.'
+        },
+        filters: {
+          search: '',
+          category: 'all',
+          status: 'all',
+          sort: 'updated',
+          view: 'cards'
+        },
+        selectedCaseId: null,
+        activeAdminTab: 'alerts',
+        editingCaseId: null,
+        pendingDeleteId: null,
+        session: null,
+        lockouts: Object.create(null),
+        rateOps: []
+      };
+
+      /* --- 4. SECURITY & CRYPTOGRAPHY UTILITIES --- */
+      const textEncoder = new TextEncoder();
+
+      function toHex(buffer) {
+        const bytes = new Uint8Array(buffer);
+        let out = '';
+        for (let i = 0; i < bytes.length; i++) {
+          out += bytes[i].toString(16).padStart(2, '0');
+        }
+        return out;
+      }
+
+      function randomHex(byteLen) {
+        const arr = new Uint8Array(byteLen);
+        crypto.getRandomValues(arr);
+        return toHex(arr);
+      }
+
+      async function sha256Hex(str) {
+        const buf = await crypto.subtle.digest('SHA-256', textEncoder.encode(String(str)));
+        return toHex(buf);
+      }
+
+      async function pbkdf2Hash(password, saltHex) {
+        const keyMaterial = await crypto.subtle.importKey(
+          'raw',
+          textEncoder.encode(String(password)),
+          { name: 'PBKDF2' },
+          false,
+          ['deriveBits']
+        );
+        const derivedBits = await crypto.subtle.deriveBits(
+          {
+            name: 'PBKDF2',
+            salt: textEncoder.encode(String(saltHex)),
+            iterations: 100000,
+            hash: 'SHA-256'
+          },
+          keyMaterial,
+          256
+        );
+        return toHex(derivedBits);
+      }
+
+      // Rule #4: Timing-safe constant-time string equality
+      function timingSafeEqual(a, b) {
+        const sa = String(a || '');
+        const sb = String(b || '');
+        const maxLen = Math.max(sa.length, sb.length);
+        let diff = sa.length ^ sb.length;
+        for (let i = 0; i < maxLen; i++) {
+          const ca = i < sa.length ? sa.charCodeAt(i) : 0;
+          const cb = i < sb.length ? sb.charCodeAt(i) : 0;
+          diff |= ca ^ cb;
+        }
+        return diff === 0;
+      }
+
+      // Rule #6: Strong Password Policy
+      function validatePasswordStrength(password, username) {
+        const p = String(password || '');
+        if (p.length < 12) return 'رمز عبور باید حداقل ۱۲ کاراکتر باشد.';
+        if (!/[A-Z]/.test(p)) return 'رمز عبور باید حداقل یک حرف بزرگ انگلیسی داشته باشد.';
+        if (!/[a-z]/.test(p)) return 'رمز عبور باید حداقل یک حرف کوچک انگلیسی داشته باشد.';
+        if (!/[0-9]/.test(p)) return 'رمز عبور باید حداقل یک عدد داشته باشد.';
+        if (!/[^A-Za-z0-9]/.test(p)) return 'رمز عبور باید حداقل یک نماد (مثل !@#$%&) داشته باشد.';
+        if (username && p.toLowerCase().includes(String(username).toLowerCase())) {
+          return 'رمز عبور نباید شامل نام کاربری باشد.';
+        }
+        return null;
+      }
+
+      // Rule #17: Prototype Pollution Defense
+      function sanitizeObject(obj) {
+        if (obj === null || typeof obj !== 'object') return obj;
+        if (Array.isArray(obj)) return obj.map(sanitizeObject);
+        const clean = {};
+        for (const key of Object.keys(obj)) {
+          if (key === '__proto__' || key === 'constructor' || key === 'prototype') continue;
+          clean[key] = sanitizeObject(obj[key]);
+        }
+        return clean;
+      }
+
+      // Rule #20: Strip BiDi Control Characters for Telegram Copy
+      function stripBidi(str) {
+        return String(str || '').replace(/[\u202A-\u202E\u2066-\u2069\u200E\u200F]/g, '');
+      }
+
+      // Rule #23: PII Guard (Iranian mobile, National ID, Email)
+      function containsPII(text) {
+        const s = String(text || '');
+        const normalized = s.replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)));
+        if (/(?:\+98|0098|0)9\d{9}\b/.test(normalized)) return 'شماره موبایل';
+        if (/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/.test(normalized)) return 'نشانی ایمیل';
+        if (/(?:کد\s*ملی|کدملی|شماره\s*ملی)\s*[:：]?\s*\d{10}\b/.test(normalized)) return 'کد ملی';
+        return null;
+      }
+
+      // Rule #24: Client-side Rate Limiter
+      function checkRateLimit() {
+        const now = Date.now();
+        state.rateOps = state.rateOps.filter(ts => now - ts < LIMITS.RATE_WINDOW_MS);
+        if (state.rateOps.length >= LIMITS.RATE_MAX_OPS) {
+          showToast('تعداد درخواست‌ها بیش از حد مجاز است. لطفاً یک دقیقه صبر کنید.');
+          return false;
+        }
+        state.rateOps.push(now);
+        return true;
+      }
+
+      // Rule #18: Strict Case Schema Validation
+      function validateCaseSchema(raw) {
+        if (!raw || typeof raw !== 'object') return null;
+        const c = sanitizeObject(raw);
+        const code = String(c.code || '').trim().slice(0, 20);
+        const title = String(c.title || '').trim().slice(0, 140);
+        if (!code || !title) return null;
+        const category = CATEGORIES.includes(c.category) ? c.category : CATEGORIES[0];
+        const status = STATUSES.includes(c.status) ? c.status : STATUSES[0];
+        const priority = PRIORITIES.includes(c.priority) ? c.priority : PRIORITIES[1];
+        const timeline = Array.isArray(c.timeline)
+          ? c.timeline
+              .filter(t => t && typeof t === 'object' && t.note)
+              .slice(0, 40)
+              .map(t => ({
+                ts: Number(t.ts) || Date.now(),
+                status: STATUSES.includes(t.status) ? t.status : status,
+                note: String(t.note).trim().slice(0, 600),
+                ref: String(t.ref || '').trim().slice(0, 100)
+              }))
+          : [];
+        timeline.sort((a, b) => b.ts - a.ts);
+        return {
+          id: String(c.id || `case-${randomHex(6)}`).slice(0, 60),
+          code,
+          title,
+          category,
+          status,
+          priority,
+          department: String(c.department || 'واحد نامشخص').trim().slice(0, 100),
+          affectedGroup: String(c.affectedGroup || 'دانشجویان دانشکده فیزیک').trim().slice(0, 120),
+          summary: String(c.summary || '').trim().slice(0, 1000),
+          docRef: String(c.docRef || '').trim().slice(0, 120),
+          createdAt: Number(c.createdAt) || Date.now(),
+          updatedAt: Number(c.updatedAt) || Date.now(),
+          version: Math.max(1, Number(c.version) || 1),
+          timeline
+        };
+      }
+
+      /* --- 5. FORMATTING & SAFE DOM HELPERS (Rule #10, #11) --- */
+      function toFaDigits(val) {
+        return String(val).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
+      }
+
+      function formatFaDate(ts) {
+        try {
+          return new Intl.DateTimeFormat('fa-IR', {
+            year: 'numeric',
+            month: 'short',
+            day: 'numeric'
+          }).format(new Date(ts));
+        } catch {
+          return toFaDigits(new Date(ts).toLocaleDateString());
+        }
+      }
+
+      function daysSince(ts) {
+        return Math.max(0, Math.floor((Date.now() - Number(ts || Date.now())) / dayMs));
+      }
+
+      function isSilentCase(c) {
+        if (c.status === 'حل‌شده' || c.status === 'معلق') return false;
+        return daysSince(c.updatedAt) >= LIMITS.SILENCE_DAYS;
+      }
+
+      function relativeDaysFa(ts) {
+        const d = daysSince(ts);
+        if (d === 0) return 'امروز';
+        if (d === 1) return 'دیروز';
+        return `${toFaDigits(d)} روز پیش`;
+      }
+
+      function el(tag, attrs = {}, children = []) {
+        const node = document.createElement(tag);
+        for (const [k, v] of Object.entries(attrs)) {
+          if (v === null || v === undefined || v === false) continue;
+          if (k === 'text') {
+            node.textContent = String(v);
+          } else if (k === 'class') {
+            node.className = String(v);
+          } else if (k === 'dataset' && typeof v === 'object') {
+            for (const [dk, dv] of Object.entries(v)) {
+              node.dataset[dk] = String(dv);
+            }
+          } else if (k === 'href') {
+            // Rule #15: HTTPS URL allowlist
+            const urlStr = String(v);
+            if (/^https:\/\//i.test(urlStr)) {
+              node.setAttribute('href', urlStr);
+            }
+          } else {
+            node.setAttribute(k, String(v));
+          }
+        }
+        const list = Array.isArray(children) ? children : [children];
+        for (const child of list) {
+          if (child === null || child === undefined || child === false) continue;
+          if (typeof child === 'string' || typeof child === 'number') {
+            node.appendChild(document.createTextNode(String(child)));
+          } else {
+            node.appendChild(child);
+          }
+        }
+        return node;
+      }
+
+      function clearNode(node) {
+        while (node.firstChild) node.removeChild(node.firstChild);
+      }
+
+      function buildStatusBadge(status) {
+        const cls = STATUS_CLASS[status] || 'st-queued';
+        return el('span', { class: `status-badge ${cls}` }, [
+          el('span', { class: 'status-dot' }),
+          status
+        ]);
+      }
+
+      function buildStepper(status) {
+        const step = STATUS_STEP[status] || 1;
+        const wrap = el('div', { class: 'stepper', title: `مرحله ${toFaDigits(step)} از ۴` });
+        for (let i = 1; i <= 4; i++) {
+          let cls = 'step-bar';
+          if (status === 'حل‌شده') cls += ' resolved';
+          else if (status === 'معلق' && i <= step) cls += ' paused';
+          else if (i <= step) cls += ' done';
+          wrap.appendChild(el('div', { class: cls }));
+        }
+        return wrap;
+      }
+
+      function copyTextSafe(text) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          return ok;
+        } catch {
+          return false;
+        }
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = String(msg);
+        t.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
+      }
+
+      /* --- 6. TAMPER-EVIDENT SHA-256 HASH-CHAINED AUDIT LOG (Rule #26, #27) --- */
+      async function appendAuditLog(action, actor, detail) {
+        const prevHash = state.auditLogs.length > 0 ? state.auditLogs[0].hash : 'GENESIS_SBU_PHYSICS';
+        const ts = Date.now();
+        const payload = `${prevHash}|${ts}|${action}|${actor}|${detail}`;
+        const hash = await sha256Hex(payload);
+        const entry = {
+          id: `log-${ts}-${randomHex(3)}`,
+          ts,
+          action: String(action).slice(0, 40),
+          actor: String(actor).slice(0, 40),
+          detail: String(detail).slice(0, 240),
+          prevHash,
+          hash
+        };
+        state.auditLogs.unshift(entry);
+        if (state.auditLogs.length > LIMITS.MAX_AUDIT) {
+          state.auditLogs.length = LIMITS.MAX_AUDIT;
+        }
+        if (state.fbReady && state.fbUser && state.db) {
+          try {
+            await setDoc(doc(state.db, 'artifacts', state.appId, 'public', 'data', 'audit_logs', entry.id), entry);
+          } catch {}
+        }
+      }
+
+      async function verifyAuditChain() {
+        const ordered = [...state.auditLogs].sort((a, b) => (a.ts || 0) - (b.ts || 0));
+        let expectedPrev = 'GENESIS_SBU_PHYSICS';
+        for (let i = 0; i < ordered.length; i++) {
+          const item = ordered[i];
+          if (i > 0 && item.prevHash !== expectedPrev) {
+            return { valid: false, brokenIndex: i, total: ordered.length };
+          }
+          const recomputed = await sha256Hex(`${item.prevHash}|${item.ts}|${item.action}|${item.actor}|${item.detail}`);
+          if (!timingSafeEqual(recomputed, item.hash)) {
+            return { valid: false, brokenIndex: i, total: ordered.length };
+          }
+          expectedPrev = item.hash;
+        }
+        return { valid: true, total: ordered.length };
+      }
+
+      /* --- 7. SESSION GUARD (Rules #7, #8, #9) --- */
+      function assertAdminSession() {
+        if (!state.session) return false;
+        const now = Date.now();
+        if (now - state.session.lastActivityAt > LIMITS.IDLE_TIMEOUT_MS) {
+          logoutAdmin('نشست شما به دلیل ۱۵ دقیقه عدم فعالیت قفل شد.');
+          return false;
+        }
+        if (now - state.session.loginAt > LIMITS.ABS_TIMEOUT_MS) {
+          logoutAdmin('مهلت ۲ ساعته نشست به پایان رسید. لطفاً مجدداً وارد شوید.');
+          return false;
+        }
+        state.session.lastActivityAt = now;
+        updateSessionMeta();
+        return true;
+      }
+
+      function logoutAdmin(reason = 'خروج دستی کاربر') {
+        const actor = state.session ? state.session.username : 'system';
+        state.session = null;
+        closeModal('adminModal');
+        updateAdminUIState();
+        appendAuditLog('LOGOUT', actor, reason);
+        showToast(reason);
+      }
+
+      function updateSessionMeta() {
+        const meta = document.getElementById('adminSessionMeta');
+        if (!meta) return;
+        if (!state.session) {
+          meta.textContent = '';
+          return;
+        }
+        const minsLeft = Math.max(1, Math.ceil((LIMITS.IDLE_TIMEOUT_MS - (Date.now() - state.session.lastActivityAt)) / 60000));
+        meta.textContent = `${state.session.displayName} (${state.session.username}) · انقضای بیکاری تا ${toFaDigits(minsLeft)} دقیقه دیگر`;
+      }
+
+      function updateAdminUIState() {
+        const deskLbl = document.getElementById('adminBtnLabelDesktop');
+        const mobLbl = document.getElementById('mnavAdminLabel');
+        if (state.session) {
+          if (deskLbl) deskLbl.textContent = `داشبورد (${state.session.username})`;
+          if (mobLbl) mobLbl.textContent = 'داشبورد';
+        } else {
+          if (deskLbl) deskLbl.textContent = 'پنل اعضای شورا';
+          if (mobLbl) mobLbl.textContent = 'پنل شورا';
+        }
+        updateSessionMeta();
+        if (state.selectedCaseId) {
+          openCaseDrawer(state.selectedCaseId, true);
+        }
+      }
+
+      setInterval(() => {
+        if (state.session) assertAdminSession();
+      }, 30000);
+
+      /* --- 8. PERSISTENCE LAYER (Firestore Live Sync + Graceful Memory Fallback) --- */
+      async function saveCaseRecord(caseObj) {
+        const idx = state.cases.findIndex(c => c.id === caseObj.id);
+        if (idx >= 0) state.cases[idx] = caseObj;
+        else state.cases.unshift(caseObj);
+
+        if (state.fbReady && state.fbUser && state.db) {
+          try {
+            await setDoc(doc(state.db, 'artifacts', state.appId, 'public', 'data', 'cases', caseObj.id), caseObj);
+          } catch {}
+        }
+      }
+
+      async function deleteCaseRecord(caseId) {
+        state.cases = state.cases.filter(c => c.id !== caseId);
+        if (state.fbReady && state.fbUser && state.db) {
+          try {
+            await deleteDoc(doc(state.db, 'artifacts', state.appId, 'public', 'data', 'cases', caseId));
+          } catch {}
+        }
+      }
+
+      async function saveAnnouncementRecord(ann) {
+        state.announcement = { active: Boolean(ann.active), text: String(ann.text || '').trim().slice(0, 320) };
+        if (state.fbReady && state.fbUser && state.db) {
+          try {
+            await setDoc(doc(state.db, 'artifacts', state.appId, 'public', 'data', 'settings', 'announcement'), state.announcement);
+          } catch {}
+        }
+      }
+
+      async function initStorage() {
+        try {
+          const rawConfig = typeof window.__firebase_config !== 'undefined' ? window.__firebase_config : null;
+          if (!rawConfig) throw new Error('No external Firebase config injected');
+          const fbConfig = typeof rawConfig === 'string' ? JSON.parse(rawConfig) : rawConfig;
+          if (typeof window.__app_id === 'string' && window.__app_id.trim()) {
+            state.appId = window.__app_id.trim();
+          }
+          const app = initializeApp(fbConfig);
+          const auth = getAuth(app);
+          const db = getFirestore(app);
+          if (typeof window.__initial_auth_token === 'string' && window.__initial_auth_token) {
+            const cred = await signInWithCustomToken(auth, window.__initial_auth_token);
+            state.fbUser = cred.user;
+          } else {
+            const cred = await signInAnonymously(auth);
+            state.fbUser = cred.user;
+          }
+          state.db = db;
+          state.fbReady = true;
+
+          // Listen to cases
+          const casesCol = collection(state.db, 'artifacts', state.appId, 'public', 'data', 'cases');
+          onSnapshot(casesCol, (snap) => {
+            try {
+              const arr = [];
+              snap.forEach(d => {
+                const valid = validateCaseSchema(d.data());
+                if (valid) arr.push(valid);
+              });
+              if (arr.length === 0 && state.cases.length === 0) {
+                state.cases = SEED_CASES.map(validateCaseSchema).filter(Boolean);
+              } else {
+                state.cases = arr.slice(0, LIMITS.MAX_CASES);
+              }
+              renderAll();
+            } catch {}
+          }, () => {});
+
+          // Listen to announcement
+          const annDoc = doc(state.db, 'artifacts', state.appId, 'public', 'data', 'settings', 'announcement');
+          onSnapshot(annDoc, (snap) => {
+            try {
+              if (snap.exists()) {
+                const data = sanitizeObject(snap.data());
+                state.announcement = {
+                  active: Boolean(data.active),
+                  text: String(data.text || '').slice(0, 320)
+                };
+                renderAnnouncement();
+              }
+            } catch {}
+          }, () => {});
+
+          // Listen to council_members
+          const memCol = collection(state.db, 'artifacts', state.appId, 'public', 'data', 'council_members');
+          onSnapshot(memCol, (snap) => {
+            try {
+              const arr = [];
+              snap.forEach(d => {
+                const m = sanitizeObject(d.data());
+                if (m && USERNAME_REGEX.test(String(m.username || '')) && m.salt && m.passwordHash) {
+                  arr.push(m);
+                }
+              });
+              state.members = arr.slice(0, MAX_MEMBERS);
+            } catch {}
+          }, () => {});
+
+          // Listen to audit_logs
+          const audCol = collection(state.db, 'artifacts', state.appId, 'public', 'data', 'audit_logs');
+          onSnapshot(audCol, (snap) => {
+            try {
+              const arr = [];
+              snap.forEach(d => arr.push(sanitizeObject(d.data())));
+              arr.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+              state.auditLogs = arr.slice(0, LIMITS.MAX_AUDIT);
+              if (state.session && state.activeAdminTab === 'audit') renderAdminTab();
+            } catch {}
+          }, () => {});
+        } catch {
+          // Graceful local mode when Firebase config is absent
+          state.fbReady = false;
+          state.cases = SEED_CASES.map(validateCaseSchema).filter(Boolean);
+          state.members = [];
+          await appendAuditLog('SYSTEM_INIT', 'system', 'راه‌اندازی اولیه سامانه در حالت حافظه محلی');
+          renderAll();
+        }
+      }
+
+      /* --- 9. RENDERING: ANNOUNCEMENT & BENTO ANALYTICS --- */
+      function renderAnnouncement() {
+        const bar = document.getElementById('announcementBar');
+        const txt = document.getElementById('announcementText');
+        if (!bar || !txt) return;
+        if (state.announcement.active && state.announcement.text) {
+          txt.textContent = state.announcement.text;
+          bar.style.display = 'block';
+        } else {
+          bar.style.display = 'none';
+        }
+      }
+
+      function renderKPIs() {
+        const grid = document.getElementById('kpiGrid');
+        if (!grid) return;
+        clearNode(grid);
+
+        const total = state.cases.length;
+        const active = state.cases.filter(c => c.status === 'در حال پیگیری' || c.status === 'منتظر پاسخ مسئول').length;
+        const resolved = state.cases.filter(c => c.status === 'حل‌شده').length;
+        const silent = state.cases.filter(isSilentCase).length;
+
+        const pct = n => total > 0 ? Math.round((n / total) * 100) : 0;
+
+        const cards = [
+          { label: 'کل پرونده‌های ثبت‌شده', val: total, fill: 100, color: 'var(--accent-primary)', sub: 'شفافیت کامل' },
+          { label: 'در جریان و منتظر پاسخ', val: active, fill: pct(active), color: 'var(--st-progress-dot)', sub: `${toFaDigits(pct(active))}٪ فعال` },
+          { label: 'موارد حل‌شده', val: resolved, fill: pct(resolved), color: 'var(--st-resolved-dot)', sub: `${toFaDigits(pct(resolved))}٪ نرخ تحقق` },
+          { label: 'هشدار قانون عدم سکوت', val: silent, fill: pct(silent), color: silent > 0 ? 'var(--st-paused-dot)' : 'var(--st-resolved-dot)', sub: silent > 0 ? 'بیش از ۷ روز بی‌تغییر' : 'همه به‌روز' }
+        ];
+
+        for (const item of cards) {
+          grid.appendChild(
+            el('div', { class: 'kpi-card' }, [
+              el('div', { class: 'kpi-head' }, [
+                el('span', { text: item.label }),
+                el('span', { class: 'tabular', style: 'font-size:0.71rem;', text: item.sub })
+              ]),
+              el('div', { class: 'kpi-val tabular', text: toFaDigits(item.val) }),
+              el('div', { class: 'progress-track' }, [
+                el('div', { class: 'progress-fill', style: `width:${item.fill}%; background-color:${item.color};` })
+              ])
+            ])
+          );
+        }
+      }
+
+      function renderDonutWidget() {
+        const box = document.getElementById('donutWidget');
+        if (!box) return;
+        clearNode(box);
+
+        const total = state.cases.length;
+        const counts = CATEGORIES.map(cat => ({
+          cat,
+          count: state.cases.filter(c => c.category === cat).length,
+          color: CATEGORY_COLORS[cat] || '#18365E'
+        }));
+
+        const svgNS = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(svgNS, 'svg');
+        svg.setAttribute('viewBox', '0 0 120 120');
+        svg.setAttribute('class', 'donut-svg');
+
+        const radius = 44;
+        const circumference = 2 * Math.PI * radius;
+        let offset = 0;
+
+        if (total === 0) {
+          const bgCircle = document.createElementNS(svgNS, 'circle');
+          bgCircle.setAttribute('cx', '60');
+          bgCircle.setAttribute('cy', '60');
+          bgCircle.setAttribute('r', String(radius));
+          bgCircle.setAttribute('fill', 'none');
+          bgCircle.setAttribute('stroke', 'var(--border-hairline)');
+          bgCircle.setAttribute('stroke-width', '14');
+          svg.appendChild(bgCircle);
+        } else {
+          for (const item of counts) {
+            if (item.count === 0) continue;
+            const segLen = (item.count / total) * circumference;
+            const circle = document.createElementNS(svgNS, 'circle');
+            circle.setAttribute('cx', '60');
+            circle.setAttribute('cy', '60');
+            circle.setAttribute('r', String(radius));
+            circle.setAttribute('fill', 'none');
+            circle.setAttribute('stroke', item.color);
+            circle.setAttribute('stroke-width', state.filters.category === item.cat ? '18' : '14');
+            circle.setAttribute('stroke-dasharray', `${Math.max(1, segLen - 1.5)} ${circumference}`);
+            circle.setAttribute('stroke-dashoffset', String(-offset));
+            circle.setAttribute('class', `donut-slice${state.filters.category === item.cat ? ' active' : ''}`);
+            circle.addEventListener('click', () => {
+              state.filters.category = state.filters.category === item.cat ? 'all' : item.cat;
+              renderAll();
+            });
+            svg.appendChild(circle);
+            offset += segLen;
+          }
+        }
+
+        const activeCount = state.filters.category === 'all'
+          ? total
+          : state.cases.filter(c => c.category === state.filters.category).length;
+
+        const svgBox = el('div', { class: 'donut-svg-box' }, [
+          svg,
+          el('div', { class: 'donut-center' }, [
+            el('span', { class: 'donut-center-num tabular', text: toFaDigits(activeCount) }),
+            el('span', { class: 'donut-center-lbl', text: state.filters.category === 'all' ? 'کل حوزه‌ها' : state.filters.category })
+          ])
+        ]);
+
+        const legend = el('div', { class: 'donut-legend' });
+        for (const item of counts) {
+          const btn = el('button', {
+            type: 'button',
+            class: `legend-item${state.filters.category === item.cat ? ' active' : ''}`
+          }, [
+            el('span', { class: 'legend-left' }, [
+              el('span', { class: 'legend-dot', style: `background:${item.color};` }),
+              el('span', { text: item.cat })
+            ]),
+            el('strong', { class: 'tabular', text: toFaDigits(item.count) })
+          ]);
+          btn.addEventListener('click', () => {
+            state.filters.category = state.filters.category === item.cat ? 'all' : item.cat;
+            renderAll();
+          });
+          legend.appendChild(btn);
+        }
+
+        box.append(svgBox, legend);
+      }
+
+      function renderDeptWidget() {
+        const box = document.getElementById('deptWidget');
+        if (!box) return;
+        clearNode(box);
+
+        const map = Object.create(null);
+        for (const c of state.cases) {
+          const dep = c.department || 'سایر واحدها';
+          if (!map[dep]) map[dep] = { total: 0, score: 0 };
+          map[dep].total += 1;
+          map[dep].score += (STATUS_STEP[c.status] || 1) * 25;
+        }
+
+        const rows = Object.entries(map)
+          .map(([name, info]) => ({ name, total: info.total, pct: Math.round(info.score / info.total) }))
+          .sort((a, b) => b.pct - a.pct)
+          .slice(0, 4);
+
+        if (rows.length === 0) {
+          box.appendChild(el('div', { style: 'font-size:0.8rem; color:var(--text-tertiary);', text: 'داده‌ای برای نمایش وجود ندارد.' }));
+          return;
+        }
+
+        for (const row of rows) {
+          box.appendChild(
+            el('div', { class: 'dept-row' }, [
+              el('div', { class: 'dept-row-top' }, [
+                el('span', { class: 'dept-name', text: row.name }),
+                el('span', { class: 'dept-stat tabular', text: `${toFaDigits(row.pct)}٪ (${toFaDigits(row.total)} پرونده)` })
+              ]),
+              el('div', { class: 'progress-track' }, [
+                el('div', {
+                  class: 'progress-fill',
+                  style: `width:${row.pct}%; background-color:${row.pct >= 75 ? 'var(--st-resolved-dot)' : 'var(--accent-primary)'};`
+                })
+              ])
+            ])
+          );
+        }
+      }
+
+      function renderActivityWidget() {
+        const box = document.getElementById('activityWidget');
+        if (!box) return;
+        clearNode(box);
+
+        const events = [];
+        for (const c of state.cases) {
+          for (const t of (c.timeline || [])) {
+            events.push({ caseId: c.id, code: c.code, note: t.note, ts: t.ts, status: t.status });
+          }
+        }
+        events.sort((a, b) => b.ts - a.ts);
+        const top5 = events.slice(0, 5);
+
+        if (top5.length === 0) {
+          box.appendChild(el('div', { style: 'font-size:0.8rem; color:var(--text-tertiary);', text: 'تحرکی ثبت نشده است.' }));
+          return;
+        }
+
+        for (const ev of top5) {
+          const item = el('div', { class: 'activity-item' }, [
+            el('span', { class: 'activity-dot' }),
+            el('div', { class: 'activity-body' }, [
+              el('div', { class: 'activity-text', text: ev.note }),
+              el('div', { class: 'activity-meta tabular', text: `${ev.code} · ${ev.status} · ${relativeDaysFa(ev.ts)}` })
+            ])
+          ]);
+          item.addEventListener('click', () => openCaseDrawer(ev.caseId));
+          box.appendChild(item);
+        }
+      }
+
+      /* --- 10. RENDERING: CHIPS & 3 CASE VIEWS --- */
+      function renderCategoryChips() {
+        const wrap = document.getElementById('categoryChips');
+        if (!wrap) return;
+        clearNode(wrap);
+
+        const items = [{ key: 'all', label: 'همه حوزه‌ها' }, ...CATEGORIES.map(c => ({ key: c, label: c }))];
+        for (const item of items) {
+          const count = item.key === 'all'
+            ? state.cases.length
+            : state.cases.filter(c => c.category === item.key).length;
+          const btn = el('button', {
+            type: 'button',
+            class: `chip-btn${state.filters.category === item.key ? ' active' : ''}`,
+            text: `${item.label} (${toFaDigits(count)})`
+          });
+          btn.addEventListener('click', () => {
+            state.filters.category = item.key;
+            renderAll();
+          });
+          wrap.appendChild(btn);
+        }
+      }
+
+      function getFilteredCases() {
+        const q = state.filters.search.trim().toLowerCase();
+        const filtered = state.cases.filter(c => {
+          if (state.filters.category !== 'all' && c.category !== state.filters.category) return false;
+          if (state.filters.status !== 'all' && c.status !== state.filters.status) return false;
+          if (q) {
+            const hay = `${c.code} ${c.title} ${c.department} ${c.summary} ${c.category}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        filtered.sort((a, b) => {
+          if (state.filters.sort === 'priority') {
+            const diff = (PRIORITY_WEIGHT[b.priority] || 0) - (PRIORITY_WEIGHT[a.priority] || 0);
+            return diff !== 0 ? diff : b.updatedAt - a.updatedAt;
+          }
+          if (state.filters.sort === 'oldest') {
+            return a.createdAt - b.createdAt;
+          }
+          return b.updatedAt - a.updatedAt;
+        });
+        return filtered;
+      }
+
+      function renderCasesView() {
+        const container = document.getElementById('casesContainer');
+        const countEl = document.getElementById('resultsCount');
+        if (!container) return;
+        clearNode(container);
+
+        const list = getFilteredCases();
+        if (countEl) countEl.textContent = `${toFaDigits(list.length)} پرونده`;
+
+        if (list.length === 0) {
+          container.appendChild(
+            el('div', { class: 'widget-card', style: 'text-align:center; padding:36px 18px;' }, [
+              el('strong', { text: 'پرونده‌ای با این فیلتر پیدا نشد.' }),
+              el('p', { style: 'font-size:0.82rem; color:var(--text-secondary);', text: 'عبارت جستجو یا فیلترهای دسته‌بندی و وضعیت را تغییر دهید.' })
+            ])
+          );
+          return;
+        }
+
+        if (state.filters.view === 'cards') {
+          const grid = el('div', { class: 'cards-grid' });
+          for (const c of list) {
+            const card = el('article', { class: 'case-card' }, [
+              el('div', { class: 'case-card-top' }, [
+                el('div', { style: 'display:flex; align-items:center; gap:6px; flex-wrap:wrap;' }, [
+                  el('span', { class: 'code-badge mono', text: c.code }),
+                  isSilentCase(c) ? el('span', { class: 'silence-pill', text: `سکوت ${toFaDigits(daysSince(c.updatedAt))} روزه` }) : null
+                ]),
+                buildStatusBadge(c.status)
+              ]),
+              el('h3', { class: 'case-title', text: c.title }),
+              el('p', { class: 'case-excerpt', text: c.summary }),
+              buildStepper(c.status),
+              el('div', { class: 'case-footer' }, [
+                el('span', { text: c.department }),
+                el('span', { class: 'tabular', text: relativeDaysFa(c.updatedAt) })
+              ])
+            ]);
+            card.addEventListener('click', () => openCaseDrawer(c.id));
+            grid.appendChild(card);
+          }
+          container.appendChild(grid);
+        } else if (state.filters.view === 'kanban') {
+          const jumpBar = el('div', { class: 'kanban-jump-bar' });
+          const board = el('div', { class: 'kanban-board' });
+
+          STATUSES.forEach((st, idx) => {
+            const colId = `kcol-${idx}`;
+            const colCases = list.filter(c => c.status === st);
+
+            const jBtn = el('button', {
+              type: 'button',
+              class: 'chip-btn',
+              text: `${st} (${toFaDigits(colCases.length)})`
+            });
+            jBtn.addEventListener('click', () => {
+              const target = document.getElementById(colId);
+              if (target) target.scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' });
+            });
+            jumpBar.appendChild(jBtn);
+
+            const col = el('div', { class: 'kanban-col', id: colId }, [
+              el('div', { class: 'kanban-col-head' }, [
+                buildStatusBadge(st),
+                el('span', { class: 'tabular', style: 'font-size:0.75rem; color:var(--text-secondary);', text: toFaDigits(colCases.length) })
+              ])
+            ]);
+
+            if (colCases.length === 0) {
+              col.appendChild(el('div', { style: 'font-size:0.76rem; color:var(--text-tertiary); text-align:center; padding:18px 8px;', text: 'موردی ثبت نشده' }));
+            } else {
+              for (const c of colCases) {
+                const kItem = el('div', { class: 'kanban-item' }, [
+                  el('div', { style: 'display:flex; justify-content:space-between; align-items:center; gap:6px;' }, [
+                    el('span', { class: 'code-badge mono', text: c.code }),
+                    el('span', { style: 'font-size:0.7rem; color:var(--text-tertiary);', text: relativeDaysFa(c.updatedAt) })
+                  ]),
+                  el('div', { style: 'font-size:0.84rem; font-weight:700; line-height:1.45;', text: c.title }),
+                  el('div', { style: 'font-size:0.74rem; color:var(--text-secondary);', text: c.department }),
+                  isSilentCase(c) ? el('span', { class: 'silence-pill', text: `هشدار عدم سکوت (${toFaDigits(daysSince(c.updatedAt))} روز)` }) : null
+                ]);
+                kItem.addEventListener('click', () => openCaseDrawer(c.id));
+                col.appendChild(kItem);
+              }
+            }
+            board.appendChild(col);
+          });
+
+          container.append(jumpBar, board);
+        } else {
+          // Table view (responsive stacked key-value cards on <768px)
+          const wrap = el('div', { class: 'table-container' });
+          const table = el('table', { class: 'data-table' });
+          const thead = el('thead', {}, [
+            el('tr', {}, [
+              el('th', { text: 'کد' }),
+              el('th', { text: 'عنوان پرونده' }),
+              el('th', { text: 'حوزه' }),
+              el('th', { text: 'واحد مسئول' }),
+              el('th', { text: 'وضعیت' }),
+              el('th', { text: 'آخرین تحرک' })
+            ])
+          ]);
+          const tbody = el('tbody');
+          for (const c of list) {
+            const tr = el('tr', {}, [
+              el('td', { 'data-label': 'کد' }, [el('span', { class: 'code-badge mono', text: c.code })]),
+              el('td', { 'data-label': 'عنوان' }, [el('strong', { style: 'font-weight:600;', text: c.title })]),
+              el('td', { 'data-label': 'حوزه', text: c.category }),
+              el('td', { 'data-label': 'واحد مسئول', text: c.department }),
+              el('td', { 'data-label': 'وضعیت' }, [buildStatusBadge(c.status)]),
+              el('td', { 'data-label': 'آخرین تحرک', class: 'tabular', text: relativeDaysFa(c.updatedAt) })
+            ]);
+            tr.addEventListener('click', () => openCaseDrawer(c.id));
+            tbody.appendChild(tr);
+          }
+          table.append(thead, tbody);
+          wrap.appendChild(table);
+          container.appendChild(wrap);
+        }
+      }
+
+      function renderAll() {
+        renderAnnouncement();
+        renderKPIs();
+        renderDonutWidget();
+        renderDeptWidget();
+        renderActivityWidget();
+        renderCategoryChips();
+        renderCasesView();
+      }
+
+      /* --- 11. CASE DETAIL DRAWER & 30-SECOND QUICK UPDATE --- */
+      function openCaseDrawer(caseId, silentKeepOpen = false) {
+        const c = state.cases.find(x => x.id === caseId);
+        if (!c) return;
+        state.selectedCaseId = c.id;
+
+        const codeEl = document.getElementById('drawerCode');
+        const stEl = document.getElementById('drawerStatus');
+        const body = document.getElementById('drawerBody');
+        const footer = document.getElementById('drawerFooter');
+
+        codeEl.textContent = c.code;
+        clearNode(stEl);
+        stEl.appendChild(buildStatusBadge(c.status));
+        clearNode(body);
+        clearNode(footer);
+
+        // Title & metadata
+        body.appendChild(el('h2', { style: 'font-size:1.08rem; font-weight:800; line-height:1.45; margin-bottom:10px;', text: c.title }));
+
+        if (isSilentCase(c)) {
+          body.appendChild(
+            el('div', { class: 'alert-box alert-danger', text: `هشدار قانون عدم سکوت: ${toFaDigits(daysSince(c.updatedAt))} روز از آخرین به‌روزرسانی این پرونده گذشته است.` })
+          );
+        }
+
+        const metaGrid = el('div', { class: 'grid-2', style: 'margin-bottom:14px; background:var(--bg-subtle); padding:12px; border-radius:10px; font-size:0.79rem;' }, [
+          el('div', {}, [el('span', { style: 'color:var(--text-tertiary);', text: 'حوزه: ' }), el('strong', { text: c.category })]),
+          el('div', {}, [el('span', { style: 'color:var(--text-tertiary);', text: 'اولویت: ' }), el('strong', { text: c.priority })]),
+          el('div', {}, [el('span', { style: 'color:var(--text-tertiary);', text: 'واحد مسئول: ' }), el('strong', { text: c.department })]),
+          el('div', {}, [el('span', { style: 'color:var(--text-tertiary);', text: 'جامعه هدف: ' }), el('strong', { text: c.affectedGroup })]),
+          el('div', {}, [el('span', { style: 'color:var(--text-tertiary);', text: 'تاریخ ثبت: ' }), el('strong', { class: 'tabular', text: formatFaDate(c.createdAt) })]),
+          el('div', {}, [el('span', { style: 'color:var(--text-tertiary);', text: 'مستند / نامه: ' }), el('strong', { text: c.docRef || 'در حال تدوین' })])
+        ]);
+        body.appendChild(metaGrid);
+
+        body.appendChild(el('div', { style: 'margin-bottom:16px;' }, [
+          el('h3', { style: 'font-size:0.84rem; margin-bottom:6px; color:var(--text-secondary);', text: 'شرح مستند مسئله' }),
+          el('p', { style: 'font-size:0.86rem; line-height:1.75;', text: c.summary })
+        ]));
+
+        body.appendChild(buildStepper(c.status));
+
+        // Quick 30-second update form if admin is authenticated
+        if (state.session) {
+          const quickBox = el('form', { style: 'margin-top:18px; padding:14px; border:1px solid var(--accent-border); background:var(--accent-soft); border-radius:10px;' });
+          quickBox.appendChild(el('h3', { style: 'font-size:0.84rem; font-weight:700; color:var(--accent-primary); margin-bottom:10px;', text: 'ثبت گزارش ۳۰ ثانیه‌ای (ویژه اعضای شورا)' }));
+
+          const stSel = el('select', { class: 'form-select' });
+          for (const st of STATUSES) {
+            const opt = el('option', { value: st, text: st });
+            if (st === c.status) opt.selected = true;
+            stSel.appendChild(opt);
+          }
+          const refInp = el('input', { type: 'text', class: 'form-input', placeholder: 'شماره نامه / مستند (اختیاری)', maxlength: '100' });
+          const noteInp = el('textarea', { class: 'form-textarea', placeholder: 'گزارش کوتاه و مستند بدون ذکر نام یا اطلاعات شخصی افراد...', maxlength: '600', required: 'true' });
+
+          quickBox.append(
+            el('div', { class: 'grid-2' }, [
+              el('div', { class: 'form-group' }, [el('label', { class: 'form-label', text: 'وضعیت جدید' }), stSel]),
+              el('div', { class: 'form-group' }, [el('label', { class: 'form-label', text: 'شماره نامه / مرجع' }), refInp])
+            ]),
+            el('div', { class: 'form-group' }, [el('label', { class: 'form-label', text: 'متن گزارش پیگیری' }), noteInp]),
+            el('button', { type: 'submit', class: 'btn btn-primary', text: 'ثبت فوری در تایم‌لاین' })
+          );
+
+          quickBox.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!assertAdminSession() || !checkRateLimit()) return;
+            const note = noteInp.value.trim();
+            const ref = refInp.value.trim();
+            const pii = containsPII(`${note} ${ref}`);
+            if (pii) {
+              showToast(`ثبت مسدود شد: متن حاوی ${pii} است (قانون حریم خصوصی).`);
+              return;
+            }
+            const latest = state.cases.find(x => x.id === c.id);
+            if (!latest || latest.version !== c.version) {
+              showToast('این پرونده هم‌زمان توسط عضو دیگری ویرایش شده است. لطفاً مجدداً باز کنید.');
+              return;
+            }
+            const updated = {
+              ...latest,
+              status: STATUSES.includes(stSel.value) ? stSel.value : latest.status,
+              updatedAt: Date.now(),
+              version: latest.version + 1,
+              timeline: [{ ts: Date.now(), status: stSel.value, note, ref }, ...(latest.timeline || [])]
+            };
+            await saveCaseRecord(updated);
+            await appendAuditLog('TIMELINE_UPDATE', state.session.username, `به‌روزرسانی پرونده ${updated.code} به وضعیت ${updated.status}`);
+            renderAll();
+            openCaseDrawer(updated.id, true);
+            showToast('گزارش جدید با موفقیت ثبت شد.');
+          });
+
+          body.appendChild(quickBox);
+        }
+
+        // Timeline
+        body.appendChild(el('h3', { style: 'font-size:0.86rem; font-weight:700; margin-top:20px;', text: `تایم‌لاین پیگیری‌ها (${toFaDigits((c.timeline || []).length)} ثبت)` }));
+        const tl = el('div', { class: 'timeline' });
+        for (const item of (c.timeline || [])) {
+          tl.appendChild(
+            el('div', { class: 'timeline-item' }, [
+              el('span', { class: 'timeline-dot' }),
+              el('div', { style: 'display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:4px;' }, [
+                buildStatusBadge(item.status),
+                el('span', { class: 'tabular', style: 'font-size:0.74rem; color:var(--text-tertiary);', text: formatFaDate(item.ts) })
+              ]),
+              el('p', { style: 'font-size:0.83rem; line-height:1.65; color:var(--text-primary);', text: item.note }),
+              item.ref ? el('div', { style: 'margin-top:4px; font-size:0.73rem; color:var(--accent-primary);', text: `مستند: ${item.ref}` }) : null
+            ])
+          );
+        }
+        body.appendChild(tl);
+
+        // Footer actions (Copy for Telegram)
+        const copyBtn = el('button', { type: 'button', class: 'btn btn-primary', text: 'کپی گزارش برای تلگرام' });
+        copyBtn.addEventListener('click', () => {
+          const latestNote = c.timeline && c.timeline[0] ? c.timeline[0].note : c.summary;
+          const report = stripBidi([
+            `📌 گزارش پیگیری شورای صنفی فیزیک بهشتی`,
+            `کد پرونده: ${c.code}`,
+            `موضوع: ${c.title}`,
+            `حوزه: ${c.category} | واحد مسئول: ${c.department}`,
+            `وضعیت فعلی: ${c.status}`,
+            `آخرین اقدام (${formatFaDate(c.updatedAt)}):`,
+            latestNote,
+            ``,
+            `کانال رسمی شورا: @SBU_Senfi_Physics`
+          ].join('\n'));
+          if (copyTextSafe(report)) showToast('متن گزارش آماده انتشار در تلگرام کپی شد.');
+          else showToast('امکان کپی خودکار فراهم نشد.');
+        });
+
+        const closeFootBtn = el('button', { type: 'button', class: 'btn', text: 'بستن' });
+        closeFootBtn.addEventListener('click', closeCaseDrawer);
+
+        footer.append(copyBtn, closeFootBtn);
+
+        if (!silentKeepOpen) {
+          document.getElementById('drawerOverlay').classList.add('open');
+          const dr = document.getElementById('detailDrawer');
+          dr.classList.add('open');
+          dr.setAttribute('aria-hidden', 'false');
+        }
+      }
+
+      function closeCaseDrawer() {
+        state.selectedCaseId = null;
+        document.getElementById('drawerOverlay').classList.remove('open');
+        const dr = document.getElementById('detailDrawer');
+        dr.classList.remove('open');
+        dr.setAttribute('aria-hidden', 'true');
+      }
+
+      /* --- 12. MODALS & ADMIN DASHBOARD TABS --- */
+      function openModal(id) {
+        const m = document.getElementById(id);
+        if (!m) return;
+        m.classList.add('open');
+        m.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeModal(id) {
+        const m = document.getElementById(id);
+        if (!m) return;
+        m.classList.remove('open');
+        m.setAttribute('aria-hidden', 'true');
+      }
+
+      function renderAdminTab() {
+        if (!assertAdminSession()) return;
+        const box = document.getElementById('adminTabContent');
+        if (!box) return;
+        clearNode(box);
+
+        const tab = state.activeAdminTab;
+        document.querySelectorAll('.admin-tab-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.atab === tab);
+        });
+
+        if (tab === 'alerts') {
+          const silentList = state.cases.filter(isSilentCase);
+          if (silentList.length === 0) {
+            box.appendChild(el('div', { class: 'alert-box alert-ok', text: 'عالی! هیچ پرونده فعالی بیش از ۷ روز بدون به‌روزرسانی نمانده است.' }));
+          } else {
+            box.appendChild(el('div', { class: 'alert-box alert-warn', text: `${toFaDigits(silentList.length)} پرونده بیش از ۷ روز است که به‌روزرسانی جدیدی ندارند. حتی اگر پاسخ رسمی نرسیده، یک گزارش پیگیری ثبت کنید.` }));
+            for (const c of silentList) {
+              const openBtn = el('button', { type: 'button', class: 'btn btn-primary', text: 'ثبت گزارش ۳۰ ثانیه‌ای' });
+              openBtn.addEventListener('click', () => {
+                closeModal('adminModal');
+                openCaseDrawer(c.id);
+              });
+              box.appendChild(
+                el('div', { style: 'display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; padding:12px; border:1px solid var(--border-hairline); border-radius:10px; margin-bottom:8px;' }, [
+                  el('div', {}, [
+                    el('div', { style: 'font-weight:700; font-size:0.86rem;', text: `${c.code} — ${c.title}` }),
+                    el('div', { style: 'font-size:0.75rem; color:var(--st-paused-text);', text: `آخرین تحرک: ${toFaDigits(daysSince(c.updatedAt))} روز پیش · ${c.department}` })
+                  ]),
+                  openBtn
+                ])
+              );
+            }
+          }
+        } else if (tab === 'cases') {
+          const editing = state.editingCaseId ? state.cases.find(x => x.id === state.editingCaseId) : null;
+          const form = el('form', { style: 'background:var(--bg-subtle); padding:14px; border-radius:10px; margin-bottom:18px;' });
+          form.appendChild(el('h3', { style: 'font-size:0.88rem; margin-bottom:12px;', text: editing ? `ویرایش پرونده ${editing.code}` : 'ثبت پرونده پیگیری جدید' }));
+
+          const nextCodeNum = 101 + state.cases.length;
+          const codeInp = el('input', { type: 'text', class: 'form-input mono', maxlength: '20', required: 'true', value: editing ? editing.code : `PHY-${nextCodeNum}` });
+          const titleInp = el('input', { type: 'text', class: 'form-input', maxlength: '140', required: 'true', placeholder: 'عنوان کوتاه و شفاف مسئله', value: editing ? editing.title : '' });
+          const catSel = el('select', { class: 'form-select' });
+          for (const cat of CATEGORIES) {
+            const o = el('option', { value: cat, text: cat });
+            if (editing && editing.category === cat) o.selected = true;
+            catSel.appendChild(o);
+          }
+          const stSel = el('select', { class: 'form-select' });
+          for (const st of STATUSES) {
+            const o = el('option', { value: st, text: st });
+            if (editing && editing.status === st) o.selected = true;
+            stSel.appendChild(o);
+          }
+          const priSel = el('select', { class: 'form-select' });
+          for (const pr of PRIORITIES) {
+            const o = el('option', { value: pr, text: pr });
+            if (editing && editing.priority === pr) o.selected = true;
+            priSel.appendChild(o);
+          }
+          const depInp = el('input', { type: 'text', class: 'form-input', maxlength: '100', required: 'true', placeholder: 'مثلاً: آموزش دانشکده فیزیک', value: editing ? editing.department : '' });
+          const grpInp = el('input', { type: 'text', class: 'form-input', maxlength: '120', placeholder: 'مثلاً: دانشجویان کارشناسی', value: editing ? editing.affectedGroup : '' });
+          const docInp = el('input', { type: 'text', class: 'form-input', maxlength: '120', placeholder: 'شماره نامه یا صورت‌جلسه بی‌نام‌شده', value: editing ? editing.docRef : '' });
+          const sumInp = el('textarea', { class: 'form-textarea', maxlength: '1000', required: 'true', placeholder: 'شرح مستند و عینی مسئله (بدون اطلاعات شخصی افراد)' });
+          sumInp.value = editing ? editing.summary : '';
+
+          const actionsRow = el('div', { style: 'display:flex; gap:8px; flex-wrap:wrap;' }, [
+            el('button', { type: 'submit', class: 'btn btn-primary', text: editing ? 'ذخیره تغییرات' : 'ایجاد پرونده جدید' })
+          ]);
+          if (editing) {
+            const cancelBtn = el('button', { type: 'button', class: 'btn', text: 'انصراف از ویرایش' });
+            cancelBtn.addEventListener('click', () => {
+              state.editingCaseId = null;
+              renderAdminTab();
+            });
+            actionsRow.appendChild(cancelBtn);
+          }
+
+          form.append(
+            el('div', { class: 'grid-2' }, [
+              el('div', { class: 'form-group' }, [el('label', { class: 'form-label', text: 'کد پرونده' }), codeInp]),
+              el('div', { class: 'form-group' }, [el('label', { class: 'form-label', text: 'حوزه موضوعی' }), catSel]),
+              el('div', { class: 'form-group' }, [el('label', { class: 'form-label', text: 'وضعیت' }), stSel]),
+              el('div', { class: 'form-group' }, [el('label', { class: 'form-label', text: 'اولویت' }), priSel]),
+              el('div', { class: 'form-group' }, [el('label', { class: 'form-label', text: 'واحد مسئول' }), depInp]),
+              el('div', { class: 'form-group' }, [el('label', { class: 'form-label', text: 'جامعه متأثر' }), grpInp])
+            ]),
+            el('div', { class: 'form-group' }, [el('label', { class: 'form-label', text: 'عنوان پرونده' }), titleInp]),
+            el('div', { class: 'form-group' }, [el('label', { class: 'form-label', text: 'مرجع نامه / مستند (اختیاری)' }), docInp]),
+            el('div', { class: 'form-group' }, [el('label', { class: 'form-label', text: 'شرح مسئله' }), sumInp]),
+            actionsRow
+          );
+
+          form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!assertAdminSession() || !checkRateLimit()) return;
+            const joined = `${titleInp.value} ${sumInp.value} ${docInp.value} ${depInp.value}`;
+            const pii = containsPII(joined);
+            if (pii) {
+              showToast(`ثبت مسدود شد: متن حاوی ${pii} است.`);
+              return;
+            }
+            const now = Date.now();
+            const record = validateCaseSchema({
+              id: editing ? editing.id : `case-${now}-${randomHex(3)}`,
+              code: codeInp.value.trim(),
+              title: titleInp.value.trim(),
+              category: catSel.value,
+              status: stSel.value,
+              priority: priSel.value,
+              department: depInp.value.trim(),
+              affectedGroup: grpInp.value.trim() || 'دانشجویان دانشکده فیزیک',
+              docRef: docInp.value.trim(),
+              summary: sumInp.value.trim(),
+              createdAt: editing ? editing.createdAt : now,
+              updatedAt: now,
+              version: editing ? editing.version + 1 : 1,
+              timeline: editing
+                ? editing.timeline
+                : [{ ts: now, status: stSel.value, note: 'تشکیل پرونده و شروع پیگیری توسط شورای صنفی دانشکده فیزیک.', ref: docInp.value.trim() }]
+            });
+            if (!record) {
+              showToast('اطلاعات واردشده معتبر نیست.');
+              return;
+            }
+            await saveCaseRecord(record);
+            await appendAuditLog(editing ? 'CASE_UPDATED' : 'CASE_CREATED', state.session.username, `${editing ? 'ویرایش' : 'ایجاد'} پرونده ${record.code}`);
+            state.editingCaseId = null;
+            renderAll();
+            renderAdminTab();
+            showToast(editing ? 'پرونده به‌روزرسانی شد.' : 'پرونده جدید با موفقیت ثبت شد.');
+          });
+
+          box.appendChild(form);
+
+          // Existing cases management list
+          for (const c of state.cases) {
+            const editBtn = el('button', { type: 'button', class: 'btn', text: 'ویرایش' });
+            editBtn.addEventListener('click', () => {
+              state.editingCaseId = c.id;
+              renderAdminTab();
+            });
+
+            const isPendingDel = state.pendingDeleteId === c.id;
+            const delBtn = el('button', {
+              type: 'button',
+              class: 'btn btn-danger',
+              text: isPendingDel ? 'تأیید حذف قطعی؟' : 'حذف'
+            });
+            delBtn.addEventListener('click', async () => {
+              if (!assertAdminSession() || !checkRateLimit()) return;
+              if (!isPendingDel) {
+                state.pendingDeleteId = c.id;
+                renderAdminTab();
+                return;
+              }
+              state.pendingDeleteId = null;
+              await deleteCaseRecord(c.id);
+              await appendAuditLog('CASE_DELETED', state.session.username, `حذف پرونده ${c.code}`);
+              renderAll();
+              renderAdminTab();
+              showToast(`پرونده ${c.code} حذف شد.`);
+            });
+
+            box.appendChild(
+              el('div', { style: 'display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; padding:10px 12px; border:1px solid var(--border-hairline); border-radius:8px; margin-bottom:8px;' }, [
+                el('div', {}, [
+                  el('div', { style: 'font-size:0.84rem; font-weight:700;', text: `${c.code} — ${c.title}` }),
+                  el('div', { style: 'font-size:0.74rem; color:var(--text-secondary);', text: `${c.category} · ${c.status} · نسخه ${toFaDigits(c.version)}` })
+                ]),
+                el('div', { style: 'display:flex; gap:6px;' }, [editBtn, delBtn])
+              ])
+            );
+          }
+        } else if (tab === 'announcement') {
+          const f = el('form', { style: 'max-width:600px;' });
+          const chk = el('input', { type: 'checkbox', id: 'annActiveChk' });
+          chk.checked = Boolean(state.announcement.active);
+          const txt = el('textarea', { class: 'form-textarea', maxlength: '320', placeholder: 'متن اطلاعیه بالای صفحه...' });
+          txt.value = state.announcement.text || '';
+
+          f.append(
+            el('div', { class: 'form-group', style: 'display:flex; align-items:center; gap:8px;' }, [
+              chk,
+              el('label', { for: 'annActiveChk', style: 'font-size:0.84rem; font-weight:600;', text: 'نمایش نوار اطلاعیه در بالای سایت' })
+            ]),
+            el('div', { class: 'form-group' }, [
+              el('label', { class: 'form-label', text: 'متن اطلاعیه سنجاق‌شده' }),
+              txt
+            ]),
+            el('button', { type: 'submit', class: 'btn btn-primary', text: 'ذخیره اطلاعیه' })
+          );
+
+          f.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!assertAdminSession() || !checkRateLimit()) return;
+            const pii = containsPII(txt.value);
+            if (pii) {
+              showToast(`ثبت مسدود شد: متن حاوی ${pii} است.`);
+              return;
+            }
+            await saveAnnouncementRecord({ active: chk.checked, text: txt.value });
+            await appendAuditLog('ANNOUNCEMENT_UPDATED', state.session.username, chk.checked ? 'به‌روزرسانی اطلاعیه سنجاق‌شده' : 'غیرفعال‌سازی اطلاعیه');
+            renderAnnouncement();
+            showToast('تنظیمات اطلاعیه ذخیره شد.');
+          });
+          box.appendChild(f);
+        } else if (tab === 'members') {
+          const currentMem = state.members.find(m => m.username === state.session.username);
+
+          // 1) Current members list
+          const listBox = el('div', { style: 'margin-bottom:16px;' });
+          listBox.appendChild(el('h3', { style: 'font-size:0.86rem; margin-bottom:8px;', text: `اعضای ثبت‌شده شورا (${toFaDigits(state.members.length)} از ۳)` }));
+          for (const m of state.members) {
+            listBox.appendChild(
+              el('div', { style: 'display:flex; justify-content:space-between; align-items:center; padding:8px 12px; border:1px solid var(--border-hairline); border-radius:8px; margin-bottom:6px; font-size:0.8rem;' }, [
+                el('strong', { text: m.displayName }),
+                el('span', { class: 'code-badge mono', text: m.username })
+              ])
+            );
+          }
+          box.appendChild(listBox);
+
+          // 2) Add member 2 or 3 (if < 3)
+          if (state.members.length < MAX_MEMBERS) {
+            const addForm = el('form', { style: 'background:var(--bg-subtle); padding:14px; border-radius:10px; margin-bottom:16px; max-width:520px;' });
+            addForm.appendChild(el('h3', { style: 'font-size:0.86rem; margin-bottom:10px;', text: `افزودن عضو جدید شورا (ظرفیت باقی‌مانده: ${toFaDigits(MAX_MEMBERS - state.members.length)})` }));
+            const uInp = el('input', { type: 'text', class: 'form-input mono', placeholder: 'نام کاربری عضو جدید (انگلیسی)' });
+            uInp.maxLength = 32; uInp.required = true;
+            const dInp = el('input', { type: 'text', class: 'form-input', placeholder: 'نام و سمت نمایشی' });
+            dInp.maxLength = 60; dInp.required = true;
+            const pInp = el('input', { type: 'password', class: 'form-input', placeholder: 'رمز عبور قوی برای عضو جدید (۱۲+ کاراکتر)' });
+            pInp.autocomplete = 'new-password'; pInp.required = true;
+            const myPass = el('input', { type: 'password', class: 'form-input', placeholder: 'رمز عبور فعلی خودتان (احراز مجدد)' });
+            myPass.autocomplete = 'new-password'; myPass.required = true;
+            addForm.append(
+              el('div', { class: 'form-group' }, [uInp]),
+              el('div', { class: 'form-group' }, [dInp]),
+              el('div', { class: 'form-group' }, [pInp]),
+              el('div', { class: 'form-group' }, [myPass]),
+              el('button', { type: 'submit', class: 'btn btn-primary', text: 'ایجاد حساب عضو جدید' })
+            );
+            addForm.addEventListener('submit', async (e) => {
+              e.preventDefault();
+              if (!assertAdminSession() || !checkRateLimit() || !currentMem) return;
+              if (state.members.length >= MAX_MEMBERS) return;
+              const verifyHash = await pbkdf2Hash(myPass.value, currentMem.salt);
+              myPass.value = '';
+              if (!timingSafeEqual(verifyHash, currentMem.passwordHash)) {
+                showToast('رمز عبور فعلی شما نادرست است.');
+                return;
+              }
+              const uname = uInp.value.trim();
+              if (!USERNAME_REGEX.test(uname)) {
+                showToast('نام کاربری باید انگلیسی و بین ۳ تا ۳۲ کاراکتر باشد.');
+                return;
+              }
+              if (state.members.some(m => m.username.toLowerCase() === uname.toLowerCase())) {
+                showToast('این نام کاربری قبلاً ثبت شده است.');
+                return;
+              }
+              const pErr = validatePasswordStrength(pInp.value, uname);
+              if (pErr) {
+                showToast(pErr);
+                return;
+              }
+              const salt = randomHex(16);
+              const passwordHash = await pbkdf2Hash(pInp.value, salt);
+              pInp.value = '';
+              const newMember = {
+                username: uname,
+                displayName: dInp.value.trim().slice(0, 60),
+                role: 'عضو شورای صنفی',
+                salt,
+                passwordHash,
+                mustRotate: false
+              };
+              state.members.push(newMember);
+              if (state.fbReady && state.fbUser && state.db) {
+                await setDoc(doc(state.db, 'artifacts', state.appId, 'public', 'data', 'council_members', newMember.username), newMember);
+              }
+              await appendAuditLog('MEMBER_CREATED', state.session.username, `ایجاد حساب عضو شورا: ${newMember.username}`);
+              renderAdminTab();
+              showToast(`حساب ${newMember.username} با موفقیت ایجاد شد.`);
+            });
+            box.appendChild(addForm);
+          }
+
+          // 3) Edit own profile & password
+          const f = el('form', { style: 'max-width:520px;' });
+          const nameInp = el('input', { type: 'text', class: 'form-input' });
+          nameInp.value = currentMem ? currentMem.displayName : '';
+          nameInp.maxLength = 60; nameInp.required = true;
+          const curPass = el('input', { type: 'password', class: 'form-input', placeholder: 'رمز عبور فعلی (الزامی برای احراز مجدد)' });
+          curPass.autocomplete = 'new-password'; curPass.required = true;
+          const newPass = el('input', { type: 'password', class: 'form-input', placeholder: 'رمز عبور جدید (حداقل ۱۲ کاراکتر، بزرگ، کوچک، عدد، نماد)' });
+          newPass.autocomplete = 'new-password';
+          f.append(
+            el('div', { class: 'alert-box', text: `ویرایش مشخصات و تغییر رمز عبور حساب شما: ${state.session.username}` }),
+            el('div', { class: 'form-group' }, [el('label', { class: 'form-label', text: 'نام نمایشی عضو شورا' }), nameInp]),
+            el('div', { class: 'form-group' }, [el('label', { class: 'form-label', text: 'رمز عبور فعلی (Re-Authentication)' }), curPass]),
+            el('div', { class: 'form-group' }, [el('label', { class: 'form-label', text: 'رمز عبور جدید (اختیاری)' }), newPass]),
+            el('button', { type: 'submit', class: 'btn btn-primary', text: 'ذخیره امن با PBKDF2-SHA256' })
+          );
+          f.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!assertAdminSession() || !checkRateLimit() || !currentMem) return;
+            const verifyHash = await pbkdf2Hash(curPass.value, currentMem.salt);
+            curPass.value = '';
+            if (!timingSafeEqual(verifyHash, currentMem.passwordHash)) {
+              showToast('رمز عبور فعلی نادرست است.');
+              return;
+            }
+            const nextDisplay = nameInp.value.trim().slice(0, 60) || currentMem.displayName;
+            let nextSalt = currentMem.salt;
+            let nextHash = currentMem.passwordHash;
+            const np = newPass.value;
+            newPass.value = '';
+            if (np) {
+              const pErr = validatePasswordStrength(np, currentMem.username);
+              if (pErr) {
+                showToast(pErr);
+                return;
+              }
+              nextSalt = randomHex(16);
+              nextHash = await pbkdf2Hash(np, nextSalt);
+            }
+            const updatedMem = {
+              ...currentMem,
+              displayName: nextDisplay,
+              salt: nextSalt,
+              passwordHash: nextHash,
+              mustRotate: false
+            };
+            const idx = state.members.findIndex(m => m.username === currentMem.username);
+            if (idx >= 0) state.members[idx] = updatedMem;
+            state.session.displayName = updatedMem.displayName;
+            if (state.fbReady && state.fbUser && state.db) {
+              await setDoc(doc(state.db, 'artifacts', state.appId, 'public', 'data', 'council_members', updatedMem.username), updatedMem);
+            }
+            await appendAuditLog('PROFILE_UPDATED', state.session.username, np ? 'تغییر مشخصات و چرخش رمز عبور' : 'به‌روزرسانی نام نمایشی');
+            updateSessionMeta();
+            renderAdminTab();
+            showToast('تغییرات حساب با موفقیت ذخیره شد.');
+          });
+          box.appendChild(f);
+        } else if (tab === 'audit') {
+          const verifyBtn = el('button', { type: 'button', class: 'btn btn-primary', text: 'تأیید یکپارچگی زنجیره هش SHA-256' });
+          const verifyStatus = el('div', { class: 'alert-box', style: 'display:none; margin-top:10px;' });
+          verifyBtn.addEventListener('click', async () => {
+            const res = await verifyAuditChain();
+            verifyStatus.style.display = 'block';
+            if (res.valid) {
+              verifyStatus.className = 'alert-box alert-ok';
+              verifyStatus.textContent = `یکپارچگی تأیید شد: تمامی ${toFaDigits(res.total)} رکورد ممیزی بدون دستکاری به یکدیگر زنجیر شده‌اند.`;
+            } else {
+              verifyStatus.className = 'alert-box alert-danger';
+              verifyStatus.textContent = `هشدار دستکاری در رکورد شماره ${toFaDigits(res.brokenIndex + 1)} از ${toFaDigits(res.total)}!`;
+            }
+          });
+          box.append(verifyBtn, verifyStatus);
+
+          const listWrap = el('div', { style: 'margin-top:14px;' });
+          for (const log of state.auditLogs.slice(0, 40)) {
+            listWrap.appendChild(
+              el('div', { style: 'padding:9px 12px; border:1px solid var(--border-hairline); border-radius:8px; margin-bottom:7px; font-size:0.78rem;' }, [
+                el('div', { style: 'display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;' }, [
+                  el('strong', { class: 'mono', text: `${log.action} · ${log.actor}` }),
+                  el('span', { class: 'tabular', style: 'color:var(--text-tertiary);', text: formatFaDate(log.ts) })
+                ]),
+                el('div', { style: 'margin-top:3px; color:var(--text-secondary);', text: log.detail }),
+                el('div', { class: 'mono', style: 'margin-top:4px; font-size:0.68rem; color:var(--text-tertiary); word-break:break-all;', text: `SHA256: ${String(log.hash || '').slice(0, 32)}…` })
+              ])
+            );
+          }
+          box.appendChild(listWrap);
+        } else if (tab === 'security') {
+          box.appendChild(el('div', { class: 'alert-box alert-ok', text: 'تمامی ۳۵ کنترل امنیتی شناسایی‌شده در معماری کلاینت و الگوی استقرار پیاده‌سازی شده‌اند.' }));
+          const ul = el('div', { style: 'display:grid; grid-template-columns:repeat(auto-fill, minmax(270px, 1fr)); gap:8px; margin-bottom:18px;' });
+          for (const rule of SECURITY_CONTROLS) {
+            ul.appendChild(el('div', { style: 'padding:8px 10px; border:1px solid var(--border-hairline); border-radius:8px; font-size:0.76rem; background:var(--bg-page);', text: rule }));
+          }
+          box.appendChild(ul);
+
+          const copyRulesBtn = el('button', { type: 'button', class: 'btn', style: 'margin-bottom:8px;', text: 'کپی Firestore Security Rules تولیدی' });
+          copyRulesBtn.addEventListener('click', () => {
+            if (copyTextSafe(FIRESTORE_RULES_SNIPPET)) showToast('قوانین امنیتی Firestore کپی شد.');
+          });
+          box.append(
+            el('h3', { style: 'font-size:0.86rem; margin-bottom:8px;', text: 'قوانین امنیتی پیشنهادی سرور (Firestore Security Rules)' }),
+            copyRulesBtn,
+            el('pre', { class: 'code-pre', text: FIRESTORE_RULES_SNIPPET })
+          );
+        }
+      }
+
+      /* --- 13. AUTH FLOW (ONE-TIME SETUP & HARDENED LOGIN) --- */
+      function openAdminEntry() {
+        if (state.session && assertAdminSession()) {
+          openModal('adminModal');
+          renderAdminTab();
+          return;
+        }
+        const setupView = document.getElementById('setupView');
+        const loginView = document.getElementById('loginView');
+        const titleEl = document.getElementById('authModalTitle');
+        document.getElementById('loginErrorBox').style.display = 'none';
+        document.getElementById('setupErrorBox').style.display = 'none';
+
+        if (state.members.length === 0) {
+          titleEl.textContent = 'راه‌اندازی اولیه حساب‌های شورا';
+          setupView.style.display = 'block';
+          loginView.style.display = 'none';
+        } else {
+          titleEl.textContent = 'ورود اختصاصی اعضای شورای صنفی';
+          setupView.style.display = 'none';
+          loginView.style.display = 'block';
+        }
+        openModal('loginModal');
+      }
+
+      document.getElementById('setupForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (state.members.length > 0) {
+          openAdminEntry();
+          return;
+        }
+        const errBox = document.getElementById('setupErrorBox');
+        const uEl = document.getElementById('setupUser');
+        const dEl = document.getElementById('setupDisplayName');
+        const pEl = document.getElementById('setupPass');
+        const pcEl = document.getElementById('setupPassConfirm');
+
+        const username = uEl.value.trim();
+        const displayName = dEl.value.trim().slice(0, 60);
+        const pass = pEl.value;
+        const passConfirm = pcEl.value;
+
+        if (!USERNAME_REGEX.test(username)) {
+          errBox.textContent = 'نام کاربری باید شامل ۳ تا ۳۲ کاراکتر انگلیسی، عدد یا . _ - باشد.';
+          errBox.style.display = 'block';
+          return;
+        }
+        if (pass !== passConfirm) {
+          errBox.textContent = 'رمز عبور و تکرار آن یکسان نیستند.';
+          errBox.style.display = 'block';
+          return;
+        }
+        const strengthErr = validatePasswordStrength(pass, username);
+        if (strengthErr) {
+          errBox.textContent = strengthErr;
+          errBox.style.display = 'block';
+          return;
+        }
+
+        const salt = randomHex(16);
+        const passwordHash = await pbkdf2Hash(pass, salt);
+        pEl.value = '';
+        pcEl.value = '';
+
+        const firstMember = {
+          username,
+          displayName: displayName || 'عضو شورای صنفی',
+          role: 'عضو شورای صنفی',
+          salt,
+          passwordHash,
+          mustRotate: false
+        };
+        state.members = [firstMember];
+        if (state.fbReady && state.fbUser && state.db) {
+          await setDoc(doc(state.db, 'artifacts', state.appId, 'public', 'data', 'council_members', firstMember.username), firstMember);
+        }
+        state.session = {
+          username: firstMember.username,
+          displayName: firstMember.displayName,
+          role: firstMember.role,
+          loginAt: Date.now(),
+          lastActivityAt: Date.now(),
+          mustRotate: false
+        };
+        await appendAuditLog('INITIAL_SETUP_COMPLETE', firstMember.username, 'تکمیل راه‌اندازی اولیه و قفل دائمی فرم راه‌اندازی');
+        closeModal('loginModal');
+        updateAdminUIState();
+        openModal('adminModal');
+        renderAdminTab();
+        showToast('راه‌اندازی اولیه انجام شد و وارد پنل شورا شدید.');
+      });
+
+      document.getElementById('loginForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const userEl = document.getElementById('loginUser');
+        const passEl = document.getElementById('loginPass');
+        const errBox = document.getElementById('loginErrorBox');
+        const username = userEl.value.trim();
+        const password = passEl.value;
+        passEl.value = ''; // Rule #33: Immediate memory hygiene
+
+        const lock = state.lockouts[username] || { fails: 0, until: 0 };
+        if (Date.now() < lock.until) {
+          const secs = Math.ceil((lock.until - Date.now()) / 1000);
+          errBox.textContent = `حساب به دلیل تلاش‌های ناموفق متعدد قفل شده است. لطفاً ${toFaDigits(secs)} ثانیه دیگر تلاش کنید.`;
+          errBox.style.display = 'block';
+          return;
+        }
+
+        const member = state.members.find(m => m.username === username);
+        let ok = false;
+        if (member) {
+          const computed = await pbkdf2Hash(password, member.salt);
+          ok = timingSafeEqual(computed, member.passwordHash);
+        }
+
+        if (!ok) {
+          lock.fails += 1;
+          if (lock.fails >= LIMITS.LOCKOUT_ATTEMPTS) {
+            lock.until = Date.now() + LIMITS.LOCKOUT_MS;
+            lock.fails = 0;
+            await appendAuditLog('LOGIN_LOCKOUT', username, 'قفل ۵ دقیقه‌ای به دلیل ۵ تلاش ناموفق');
+          } else {
+            await appendAuditLog('LOGIN_FAILED', username, `تلاش ناموفق ورود (${lock.fails})`);
+          }
+          state.lockouts[username] = lock;
+          errBox.textContent = 'نام کاربری یا رمز عبور نادرست است.'; // Rule #29: Anti-enumeration
+          errBox.style.display = 'block';
+          return;
+        }
+
+        state.lockouts[username] = { fails: 0, until: 0 };
+        state.session = {
+          username: member.username,
+          displayName: member.displayName,
+          role: member.role,
+          loginAt: Date.now(),
+          lastActivityAt: Date.now(),
+          mustRotate: Boolean(member.mustRotate)
+        };
+
+        await appendAuditLog('LOGIN_SUCCESS', member.username, 'ورود موفق به داشبورد اعضای شورا');
+        userEl.value = '';
+        closeModal('loginModal');
+        updateAdminUIState();
+        openModal('adminModal');
+        renderAdminTab();
+        showToast(`خوش آمدید، ${member.displayName}`);
+      });
+
+      /* --- 14. EVENT LISTENERS & THEME TOGGLE --- */
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        const sun = document.getElementById('iconSun');
+        const moon = document.getElementById('iconMoon');
+        if (sun && moon) {
+          sun.style.display = theme === 'dark' ? 'block' : 'none';
+          moon.style.display = theme === 'dark' ? 'none' : 'block';
+        }
+        try { localStorage.setItem('sbu_phy_theme', theme); } catch {}
+      }
+
+      try {
+        const savedTheme = localStorage.getItem('sbu_phy_theme');
+        if (savedTheme === 'dark' || savedTheme === 'light') {
+          applyTheme(savedTheme);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          applyTheme('dark');
+        }
+      } catch {}
+
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme') || 'light';
+        applyTheme(current === 'dark' ? 'light' : 'dark');
+      });
+
+      document.getElementById('openAdminBtnDesktop').addEventListener('click', openAdminEntry);
+      document.getElementById('lockNowBtn').addEventListener('click', () => logoutAdmin('نشست توسط عضو شورا قفل شد.'));
+      document.getElementById('closeDrawerBtn').addEventListener('click', closeCaseDrawer);
+      document.getElementById('drawerOverlay').addEventListener('click', closeCaseDrawer);
+
+      document.querySelectorAll('[data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close-modal')));
+      });
+
+      document.querySelectorAll('.modal-wrap').forEach(wrap => {
+        wrap.addEventListener('click', (e) => {
+          if (e.target === wrap) closeModal(wrap.id);
+        });
+      });
+
+      document.getElementById('adminTabs').addEventListener('click', (e) => {
+        const btn = e.target.closest('.admin-tab-btn');
+        if (!btn) return;
+        state.activeAdminTab = btn.dataset.atab;
+        state.editingCaseId = null;
+        state.pendingDeleteId = null;
+        renderAdminTab();
+      });
+
+      document.getElementById('searchInput').addEventListener('input', (e) => {
+        state.filters.search = e.target.value;
+        renderCasesView();
+      });
+
+      document.getElementById('statusFilter').addEventListener('change', (e) => {
+        state.filters.status = e.target.value;
+        renderCasesView();
+      });
+
+      document.getElementById('sortSelect').addEventListener('change', (e) => {
+        state.filters.sort = e.target.value;
+        renderCasesView();
+      });
+
+      document.querySelectorAll('.view-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.view-tab').forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          state.filters.view = tab.dataset.view;
+          renderCasesView();
+        });
+      });
+
+      document.querySelectorAll('.mnav-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const action = btn.dataset.mnav;
+          document.querySelectorAll('.mnav-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          if (action === 'dashboard') {
+            document.getElementById('dashboardAnchor').scrollIntoView({ behavior: 'smooth' });
+          } else if (action === 'cases') {
+            document.getElementById('casesAnchor').scrollIntoView({ behavior: 'smooth' });
+          } else if (action === 'search') {
+            const inp = document.getElementById('searchInput');
+            inp.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            setTimeout(() => inp.focus(), 250);
+          } else if (action === 'admin') {
+            openAdminEntry();
+          }
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeCaseDrawer();
+          closeModal('loginModal');
+          closeModal('adminModal');
+        }
+      });
+
+      /* --- 15. BOOTSTRAP --- */
+      await initStorage();
+    })();
+  </script>
+</body>
+</html>
